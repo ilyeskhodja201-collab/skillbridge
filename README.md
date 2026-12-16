@@ -1,4 +1,4 @@
-﻿# SkillBridge (MVP Hackathon)
+# SkillBridge (MVP Hackathon)
 
 SkillBridge est une plateforme MVP qui connecte **étudiants, entreprises, universités et alumni** pour améliorer l'employabilité.  
 Le projet inclut :

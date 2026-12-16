@@ -1,4 +1,4 @@
-﻿/**
+/**
  * api/ai.js - Fonction serverless IA (compatible Vercel)
  * ------------------------------------------------------
  * Reçoit une requête du frontend et appelle l'API du modèle IA.

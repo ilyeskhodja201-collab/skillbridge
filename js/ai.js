@@ -1,4 +1,4 @@
-﻿/**
+/**
  * ai.js - Appels IA côté frontend (via serverless /api/ai)
  * ---------------------------------------------------------
  * IMPORTANT : aucune clé API ici. On appelle notre endpoint serveur.

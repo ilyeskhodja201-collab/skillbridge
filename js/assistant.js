@@ -1,4 +1,4 @@
-﻿/**
+/**
  * assistant.js - Assistant SkillBridge AI (chat)
  * ----------------------------------------------
  * Chat simple connecté à /api/ai via callSkillBridgeAI().

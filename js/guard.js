@@ -1,4 +1,4 @@
-﻿/**
+/**
  * guard.js - Protection des pages par rôle
  * ----------------------------------------
  * À inclure sur les pages privées (dashboards, profil, offres, etc.).

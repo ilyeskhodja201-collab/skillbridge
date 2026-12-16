@@ -1,4 +1,4 @@
-﻿/**
+/**
  * simulator.js - My Future Simulator
  * ----------------------------------
  * Pré-remplit le formulaire avec le profil étudiant,

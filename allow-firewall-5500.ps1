@@ -1,4 +1,4 @@
-﻿# SkillBridge - autoriser le port 5500 (à exécuter en PowerShell Administrateur)
+# SkillBridge - autoriser le port 5500 (à exécuter en PowerShell Administrateur)
 # Clic droit PowerShell > Exécuter en tant qu'administrateur, puis:
 #   Set-ExecutionPolicy -Scope Process Bypass -Force; & "C:\Users\PC\Desktop\hackathon\skillbridge\allow-firewall-5500.ps1"
 
