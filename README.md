@@ -110,6 +110,9 @@ Tester :
 
 Le frontend appelle `/api/ai`, et la fonction serverless `api/ai.js` répond.
 
+### Vérification rapide
+- `https://TON-SITE.vercel.app/api/ai` doit renvoyer un JSON avec `"configured": true` quand la clé est bien configurée.
+
 ---
 
 ## 7) Structure du projet
@@ -121,6 +124,7 @@ skillbridge/
   CAHIER_DES_CHARGES.md
   .env.example
   .gitignore
+  package.json
   api/
     ai.js
   css/
