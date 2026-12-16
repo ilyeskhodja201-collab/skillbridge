@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Partenariats — SkillBridge</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/dashboard.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <script src="../js/theme.js"></script>
+</head>
+<body class="dash-page">
+  <div class="dash-layout">
+    <aside class="dash-sidebar" id="dashSidebar">
+      <div class="dash-brand">
+        <a class="brand" href="../index.html" aria-label="SkillBridge accueil">
+          <span class="brand-icon" aria-hidden="true">
+            <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#4F6AF5"/><stop offset="100%" stop-color="#7C5CFC"/></linearGradient></defs>
+              <rect width="32" height="32" rx="10" fill="url(#lg)"/>
+              <path d="M9 11h5a3 3 0 010 6H9v-6z" fill="#fff" fill-opacity="0.95"/>
+              <path d="M18 15h5a3 3 0 010 6h-5v-6z" fill="#fff" fill-opacity="0.75"/>
+              <path d="M14 14h4v4h-4z" fill="#fff" fill-opacity="0.9"/>
+            </svg>
+          </span>
+          <span class="brand-name">Skill<span class="brand-accent">Bridge</span></span>
+        </a>
+      </div>
+      <div>
+        <p class="sidebar-section-label">Espace université</p>
+        <nav class="dash-nav" aria-label="Navigation université">
+          <a class="" href="dashboard-university.html">Tableau de bord</a>
+          <a class="" href="offers.html">Offres du marché</a>
+          <a class="" href="university-promotions.html">Suivi promotions</a>
+          <a class="active" href="university-partnerships.html">Partenariats</a>
+          <a class="" href="messages.html">Messages</a>
+          <a class="" href="feed.html">Fil pro</a>
+        </nav>
+      </div>
+      <div class="sidebar-spacer"></div>
+      <div class="sidebar-user">
+        <div class="sidebar-avatar" id="userAvatar">U</div>
+        <div>
+          <p class="sidebar-user-name" id="userName">Université</p>
+          <p class="sidebar-user-role" id="userRole">Université</p>
+        </div>
+      </div>
+      <button class="logout-btn" id="logoutBtn" type="button">Se déconnecter</button>
+    </aside>
+    <main class="dash-main">
+      <div class="dash-topbar">
+        <div class="dash-title">
+          <p class="eyebrow"><span class="eyebrow-dot"></span>Espace université</p>
+          <h1>Partenariats <span class="text-gradient">entreprises</span></h1>
+          <p>Gérez vos partenariats avec les entreprises (suivi local démo).</p>
+        </div>
+        <div class="dash-topbar-actions">
+          <button class="theme-toggle" type="button" data-theme-toggle="true" aria-pressed="false">🌙 Mode sombre</button>
+          <span class="badge badge-demo">MVP démo (données locales)</span>
+        </div>
+      </div>
+      
+      <div class="dash-grid">
+        <section class="panel">
+          <div class="panel-header">
+            <div>
+              <h2>Ajouter un partenariat</h2>
+              <p>Suivi simple des entreprises partenaires.</p>
+            </div>
+          </div>
+          <form id="partnerForm" class="form-grid" style="gap:12px;">
+            <div class="form-group"><label class="form-label" for="partnerCompany">Entreprise *</label><input class="form-input" id="partnerCompany" required placeholder="Ex: Atlas Tech Industries"></div>
+            <div class="form-group"><label class="form-label" for="partnerContact">Contact</label><input class="form-input" id="partnerContact" placeholder="email ou nom"></div>
+            <div class="form-group"><label class="form-label" for="partnerType">Type</label>
+              <select class="form-select" id="partnerType">
+                <option value="Stage / Alternance">Stage / Alternance</option>
+                <option value="Emploi">Emploi</option>
+                <option value="Projet">Projet</option>
+                <option value="Conférence / Mentorat">Conférence / Mentorat</option>
+                <option value="Autre">Autre</option>
+              </select>
+            </div>
+            <div class="form-group"><label class="form-label" for="partnerStatus">Statut</label>
+              <select class="form-select" id="partnerStatus">
+                <option value="En discussion">En discussion</option>
+                <option value="Actif">Actif</option>
+                <option value="Terminé">Terminé</option>
+              </select>
+            </div>
+            <div class="form-group full"><label class="form-label" for="partnerNotes">Notes</label><textarea class="form-textarea" id="partnerNotes" rows="3" placeholder="Objectifs, actions, prochaines étapes..."></textarea></div>
+            <div class="form-group full" style="display:flex;gap:10px;align-items:center;">
+              <button class="btn btn-primary" type="submit">Enregistrer</button>
+              <span id="partnerMsg" class="form-hint" aria-live="polite"></span>
+            </div>
+          </form>
+        </section>
+        <section class="panel">
+          <div class="panel-header">
+            <div>
+              <h2>Partenariats enregistrés</h2>
+              <p>Vue d'ensemble de vos relations entreprises.</p>
+            </div>
+          </div>
+          <div class="item-list" id="partnerList"><div class="empty-state">Chargement...</div></div>
+        </section>
+      </div>
+    </main>
+  </div>
+  <script src="../js/data.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/guard.js"></script>
+  <script src="../js/dashboard-common.js"></script>
+  <script>
+    const user = initDashboardPage(["university"]);
+    if (user) {
+      function badge(status){
+        const cls = status==='Actif'?'badge-success':(status==='En discussion'?'badge-warning':'badge-soon');
+        return '<span class="badge '+cls+'">'+escapeHtml(status||'')+'</span>';
+      }
+      function render(){
+        const list = getPartnershipsByUniversity(user.id);
+        const el = document.getElementById('partnerList');
+        if(!list.length){ el.innerHTML='<div class="empty-state">Aucun partenariat enregistré.</div>'; return; }
+        el.innerHTML = list.map(function(p){
+          return '<div class="list-item"><div style="flex:1;"><p class="list-item-title">'+escapeHtml(p.companyName)+'</p>'+
+            '<p class="list-item-meta">'+escapeHtml(p.type||'')+' · Contact: '+escapeHtml(p.contact||'-')+'</p>'+
+            (p.notes?'<p class="list-item-meta" style="margin-top:6px;">'+escapeHtml(p.notes)+'</p>':'')+
+            '</div><div style="display:flex;gap:8px;align-items:center;">'+badge(p.status)+'<button class="btn btn-ghost btn-sm" data-del-partner="'+p.id+'">Supprimer</button></div></div>';
+        }).join('');
+      }
+      document.getElementById('partnerForm').addEventListener('submit', function(e){
+        e.preventDefault();
+        const payload = {
+          companyName: document.getElementById('partnerCompany').value.trim(),
+          contact: document.getElementById('partnerContact').value.trim(),
+          type: document.getElementById('partnerType').value,
+          status: document.getElementById('partnerStatus').value,
+          notes: document.getElementById('partnerNotes').value.trim()
+        };
+        if(!payload.companyName){ return; }
+        addPartnership(user.id, payload);
+        this.reset();
+        document.getElementById('partnerMsg').textContent='Partenariat enregistré (démo local).';
+        render();
+      });
+      document.getElementById('partnerList').addEventListener('click', function(e){
+        const btn = e.target.closest('[data-del-partner]');
+        if(!btn) return;
+        if(!confirm('Supprimer ce partenariat ?')) return;
+        deletePartnership(btn.getAttribute('data-del-partner'), user.id);
+        render();
+      });
+      render();
+    }
+  </script>
+</body>
+</html>

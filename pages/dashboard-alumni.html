@@ -10,6 +10,7 @@
   <link rel="stylesheet" href="../css/style.css">
   <link rel="stylesheet" href="../css/dashboard.css">
   <link rel="stylesheet" href="../css/responsive.css">
+  <script src="js/theme.js"></script>
 </head>
 <body class="dash-page">
   <div class="dash-layout">
@@ -33,7 +34,8 @@
         <p class="sidebar-section-label">Espace alumni</p>
         <nav class="dash-nav" aria-label="Navigation alumni">
           <a class="active" href="dashboard-alumni.html">Tableau de bord</a>
-          <a href="#" data-soon="Messagerie mentorat">Messages</a>
+          <a href="messages.html">Messages</a>
+          <a href="feed.html">Fil pro</a>
           <a href="#" data-soon="Édition du profil alumni">Mon profil mentor</a>
         </nav>
       </div>
@@ -58,6 +60,7 @@
           <p>Partagez votre expérience et aidez les étudiants à construire leur parcours.</p>
         </div>
         <div class="dash-topbar-actions">
+          <button class="theme-toggle" type="button" data-theme-toggle="true" aria-pressed="false">🌙 Mode sombre</button>
           <span class="badge badge-success" id="mentorBadge">Mentor disponible</span>
         </div>
       </div>

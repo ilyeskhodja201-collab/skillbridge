@@ -10,6 +10,7 @@
   <link rel="stylesheet" href="../css/style.css">
   <link rel="stylesheet" href="../css/dashboard.css">
   <link rel="stylesheet" href="../css/responsive.css">
+  <script src="js/theme.js"></script>
 </head>
 <body class="dash-page">
   <div class="dash-layout">
@@ -36,6 +37,8 @@
           <a class="active" href="offer-create.html">Publier une offre</a>
           <a href="offers.html">Offres</a>
           <a href="applications.html">Candidatures</a>
+          <a href="messages.html">Messages</a>
+          <a href="feed.html">Fil pro</a>
         </nav>
       </div>
 
@@ -59,6 +62,7 @@
           <p>Créez une offre claire pour attirer des candidats avec les bonnes compétences.</p>
         </div>
         <div class="dash-topbar-actions">
+          <button class="theme-toggle" type="button" data-theme-toggle="true" aria-pressed="false">🌙 Mode sombre</button>
           <a class="btn btn-outline" href="dashboard-company.html">Retour dashboard</a>
           <a class="btn btn-ghost" href="offers.html">Voir les offres</a>
         </div>
@@ -115,6 +119,23 @@
               <input class="form-input" type="text" id="offerSkills" name="offerSkills" placeholder="Ex: C, STM32, RTOS, Git" required>
               <p class="field-help">Ces compétences seront utilisées pour le matching côté étudiant.</p>
             </div>
+          <div class="form-group">
+            <label class="form-label" for="offerHiringProcess">Mode de sélection *</label>
+            <select class="form-select" id="offerHiringProcess" name="offerHiringProcess" required>
+              <option value="Entretien">Entretien</option>
+              <option value="Concours">Concours</option>
+              <option value="Entretien + Test technique">Entretien + Test technique</option>
+              <option value="Dossier + Entretien">Dossier + Entretien</option>
+              <option value="Concours + Entretien">Concours + Entretien</option>
+            </select>
+            <p class="field-help">Indiquez aux candidats comment la sélection se fera (entretien, concours...).</p>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="offerHiringDetails">Détails du processus (optionnel)</label>
+            <input class="form-input" type="text" id="offerHiringDetails" name="offerHiringDetails" placeholder="Ex: 1 entretien RH + 1 test technique / concours écrit le 20 mai">
+          </div>
+
 
             <div class="form-group full">
               <label class="form-label" for="offerDescription">Description *</label>

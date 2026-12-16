@@ -158,6 +158,7 @@ function renderOfferCard(offer, user) {
       '<span>📄 ' + escapeHtml(offer.type || "Type") + '</span>' +
     '</div>' +
     '<p class="offer-desc">' + escapeHtml(offer.description || "") + '</p>' +
+                    '<p class="offer-meta" style="margin-top:8px;"><strong>Mode de s?lection :</strong> ' + escapeHtml(offer.hiringProcess || "Entretien") + (offer.hiringDetails ? ' ? ' + escapeHtml(offer.hiringDetails) : '') + '</p>' +
     '<div class="skills-tags">' + skills + '</div>' +
     '<div class="offer-actions">' + actionHtml + '</div>' +
   '</article>';
@@ -220,6 +221,8 @@ function initOfferCreatePage() {
     const location = document.getElementById("offerLocation").value.trim();
     const duration = document.getElementById("offerDuration").value.trim();
     const description = document.getElementById("offerDescription").value.trim();
+  const hiringProcess = ((document.getElementById("offerHiringProcess") || {}).value || "Entretien").trim();
+  const hiringDetails = ((document.getElementById("offerHiringDetails") || {}).value || "").trim();
     const skillsRaw = document.getElementById("offerSkills").value.trim();
 
     if (!title || !type || !location || !duration || !description || !skillsRaw) {

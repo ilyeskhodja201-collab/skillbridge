@@ -38,7 +38,8 @@ function getDashboardUrl(role) {
     student: "dashboard-student.html",
     company: "dashboard-company.html",
     university: "dashboard-university.html",
-    alumni: "dashboard-alumni.html"
+    alumni: "dashboard-alumni.html",
+    teacher: "dashboard-teacher.html"
   };
   return map[role] || "dashboard-student.html";
 }

@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>G?n?rateur de CV IA ? SkillBridge</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/dashboard.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <script src="../js/theme.js"></script>
+</head>
+<body class="dash-page">
+  <div class="dash-layout">
+    <aside class="dash-sidebar" id="dashSidebar">
+      <div class="dash-brand">
+        <a class="brand" href="../index.html" aria-label="SkillBridge accueil">
+          <span class="brand-icon" aria-hidden="true">
+            <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#4F6AF5"/><stop offset="100%" stop-color="#7C5CFC"/></linearGradient></defs>
+              <rect width="32" height="32" rx="10" fill="url(#lg)"/>
+              <path d="M9 11h5a3 3 0 010 6H9v-6z" fill="#fff" fill-opacity="0.95"/>
+              <path d="M18 15h5a3 3 0 010 6h-5v-6z" fill="#fff" fill-opacity="0.75"/>
+              <path d="M14 14h4v4h-4z" fill="#fff" fill-opacity="0.9"/>
+            </svg>
+          </span>
+          <span class="brand-name">Skill<span class="brand-accent">Bridge</span></span>
+        </a>
+      </div>
+      <div>
+        <p class="sidebar-section-label">Espace ?tudiant</p>
+        <nav class="dash-nav" aria-label="Navigation ?tudiant">
+          <a href="dashboard-student.html">Tableau de bord</a>
+          <a href="offers.html">Offres</a>
+          <a href="messages.html">Messages</a>
+          <a href="feed.html">Fil pro</a>
+          <a href="profile.html">Mon profil</a>
+          <a href="simulator.html">My Future Simulator</a>
+          <a href="assistant.html">SkillBridge AI</a>
+          <a class="active" href="cv-generator.html">G?n?rateur CV IA</a>
+        </nav>
+      </div>
+      <div class="sidebar-spacer"></div>
+      <div class="sidebar-user">
+        <div class="sidebar-avatar" id="userAvatar">E</div>
+        <div>
+          <p class="sidebar-user-name" id="userName">?tudiant</p>
+          <p class="sidebar-user-role" id="userRole">?tudiant</p>
+        </div>
+      </div>
+      <button class="logout-btn" id="logoutBtn" type="button">Se d?connecter</button>
+    </aside>
+
+    <main class="dash-main">
+      <div class="dash-topbar">
+        <div class="dash-title">
+          <p class="eyebrow"><span class="eyebrow-dot"></span>Outil ?tudiant</p>
+          <h1>G?n?rateur de <span class="text-gradient">CV IA</span></h1>
+          <p>G?n?rez une base de CV professionnelle ? partir de votre profil (IA si connect?e, sinon mod?le local).</p>
+        </div>
+        <div class="dash-topbar-actions">
+          <button class="theme-toggle" type="button" data-theme-toggle="true" aria-pressed="false">?? <span class="theme-label">Mode sombre</span></button>
+          <span class="badge badge-info">IA + fallback local</span>
+        </div>
+      </div>
+
+      <div class="cv-grid">
+        <section class="panel">
+          <div class="panel-header">
+            <div>
+              <h2>Informations pour le CV</h2>
+              <p>Pr?-rempli depuis votre profil ?tudiant.</p>
+            </div>
+          </div>
+          <form id="cvForm">
+            <div class="form-group"><label class="form-label" for="cvName">Nom complet *</label><input class="form-input" id="cvName" required></div>
+            <div class="form-row">
+              <div class="form-group"><label class="form-label" for="cvTitle">Titre / objectif *</label><input class="form-input" id="cvTitle" placeholder="Ex: ?tudiant en g?nie industriel - recherche stage syst?mes embarqu?s"></div>
+              <div class="form-group"><label class="form-label" for="cvLocation">Localisation</label><input class="form-input" id="cvLocation" placeholder="Ville, Pays"></div>
+            </div>
+            <div class="form-row">
+              <div class="form-group"><label class="form-label" for="cvEmail">Email</label><input class="form-input" id="cvEmail" type="email"></div>
+              <div class="form-group"><label class="form-label" for="cvPhone">T?l?phone</label><input class="form-input" id="cvPhone" placeholder="+213 ..."></div>
+            </div>
+            <div class="form-group"><label class="form-label" for="cvSkills">Comp?tences (s?par?es par virgules)</label><input class="form-input" id="cvSkills" placeholder="C, Python, STM32, Gestion de projet"></div>
+            <div class="form-group"><label class="form-label" for="cvEducation">Formation</label><textarea class="form-textarea" id="cvEducation" rows="3" placeholder="Dipl?me, ?tablissement, ann?e..."></textarea></div>
+            <div class="form-group"><label class="form-label" for="cvProjects">Projets / exp?riences</label><textarea class="form-textarea" id="cvProjects" rows="4" placeholder="Un projet par ligne..."></textarea></div>
+            <div class="form-group"><label class="form-label" for="cvTarget">Poste vis? (pour adapter le CV)</label><input class="form-input" id="cvTarget" placeholder="Ex: Stage en syst?mes embarqu?s"></div>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;">
+              <button type="submit" class="btn btn-primary" id="cvGenerateBtn">G?n?rer avec l'IA</button>
+              <button type="button" class="btn btn-outline" id="cvLocalBtn">G?n?rer version locale</button>
+              <button type="button" class="btn btn-ghost" id="cvPrintBtn">Imprimer / PDF</button>
+            </div>
+            <p id="cvMsg" class="form-hint" style="margin-top:10px;"></p>
+          </form>
+        </section>
+
+        <section class="panel">
+          <div class="panel-header">
+            <div>
+              <h2>Aper?u du CV</h2>
+              <p>Vous pouvez imprimer cette section en PDF.</p>
+            </div>
+          </div>
+          <div id="cvPreview" class="cv-preview">
+            <h2 id="cvPName">Votre nom</h2>
+            <p class="cv-muted" id="cvPTitle">Titre professionnel</p>
+            <p class="cv-muted" id="cvPContact">Email ? T?l?phone ? Localisation</p>
+
+            <div class="cv-section">
+              <h3>Profil</h3>
+              <p id="cvPSummary">Le r?sum? professionnel appara?tra ici.</p>
+            </div>
+            <div class="cv-section">
+              <h3>Comp?tences</h3>
+              <div class="cv-skill-tags" id="cvPSkills"><span>Comp?tence</span></div>
+            </div>
+            <div class="cv-section">
+              <h3>Formation</h3>
+              <p id="cvPEducation">Votre formation appara?tra ici.</p>
+            </div>
+            <div class="cv-section">
+              <h3>Projets / Exp?riences</h3>
+              <ul id="cvPProjects"><li>Vos projets appara?tront ici.</li></ul>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script src="../js/data.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/guard.js"></script>
+  <script src="../js/dashboard-common.js"></script>
+  <script src="../js/ai.js"></script>
+  <script src="../js/cv.js"></script>
+</body>
+</html>

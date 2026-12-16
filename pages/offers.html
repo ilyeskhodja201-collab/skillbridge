@@ -10,6 +10,7 @@
   <link rel="stylesheet" href="../css/style.css">
   <link rel="stylesheet" href="../css/dashboard.css">
   <link rel="stylesheet" href="../css/responsive.css">
+  <script src="js/theme.js"></script>
 </head>
 <body class="dash-page">
   <div class="dash-layout">
@@ -34,6 +35,9 @@
         <nav class="dash-nav" aria-label="Navigation">
           <a id="navDashboard" href="dashboard-student.html">Tableau de bord</a>
           <a class="active" href="offers.html">Offres</a>
+          <a href="messages.html">Messages</a>
+          <a href="feed.html">Fil pro</a>
+          <a href="cv-generator.html" id="navCvLink" style="display:none;">G?n?rateur CV IA</a>
           <a id="navProfile" href="profile.html" style="display:none;">Mon profil</a>
           <a id="navCreateOffer" href="offer-create.html" style="display:none;">Publier une offre</a>
           <a id="navApplications" href="applications.html" style="display:none;">Candidatures</a>
@@ -60,6 +64,7 @@
           <p>Découvrez les stages, alternances et opportunités publiés par les entreprises.</p>
         </div>
         <div class="dash-topbar-actions">
+          <button class="theme-toggle" type="button" data-theme-toggle="true" aria-pressed="false">🌙 Mode sombre</button>
           <a class="btn btn-outline" id="backDashboardLink" href="dashboard-student.html">Retour dashboard</a>
           <a class="btn btn-primary" id="createOfferBtn" href="offer-create.html" style="display:none;">Publier une offre</a>
         </div>
