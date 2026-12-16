@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Espace Alumni — SkillBridge</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/dashboard.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body class="dash-page">
+  <div class="dash-layout">
+    <aside class="dash-sidebar" id="dashSidebar">
+      <div class="dash-brand">
+        <a class="brand" href="../index.html" aria-label="SkillBridge accueil">
+          <span class="brand-icon" aria-hidden="true">
+            <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#4F6AF5"/><stop offset="100%" stop-color="#7C5CFC"/></linearGradient></defs>
+              <rect width="32" height="32" rx="10" fill="url(#lg)"/>
+              <path d="M9 11h5a3 3 0 010 6H9v-6z" fill="#fff" fill-opacity="0.95"/>
+              <path d="M18 15h5a3 3 0 010 6h-5v-6z" fill="#fff" fill-opacity="0.75"/>
+              <path d="M14 14h4v4h-4z" fill="#fff"/>
+            </svg>
+          </span>
+          <span class="brand-name">Skill<span class="brand-accent">Bridge</span></span>
+        </a>
+      </div>
+
+      <div>
+        <p class="sidebar-section-label">Espace alumni</p>
+        <nav class="dash-nav" aria-label="Navigation alumni">
+          <a class="active" href="dashboard-alumni.html">Tableau de bord</a>
+          <a href="#" data-soon="Messagerie mentorat">Messages</a>
+          <a href="#" data-soon="Édition du profil alumni">Mon profil mentor</a>
+        </nav>
+      </div>
+
+      <div class="sidebar-spacer"></div>
+
+      <div class="sidebar-user">
+        <div class="sidebar-avatar" id="userAvatar">A</div>
+        <div>
+          <p class="sidebar-user-name" id="userName">Alumni</p>
+          <p class="sidebar-user-role" id="userRole">Alumni</p>
+        </div>
+      </div>
+      <button class="logout-btn" id="logoutBtn" type="button">Se déconnecter</button>
+    </aside>
+
+    <main class="dash-main">
+      <div class="dash-topbar">
+        <div class="dash-title">
+          <p class="eyebrow"><span class="eyebrow-dot"></span>Espace alumni</p>
+          <h1>Bonjour, <span id="helloName" class="text-gradient">...</span></h1>
+          <p>Partagez votre expérience et aidez les étudiants à construire leur parcours.</p>
+        </div>
+        <div class="dash-topbar-actions">
+          <span class="badge badge-success" id="mentorBadge">Mentor disponible</span>
+        </div>
+      </div>
+
+      <section class="stats-grid" aria-label="Indicateurs">
+        <article class="stat-card">
+          <p class="stat-card-label">Statut mentor</p>
+          <p class="stat-card-value" style="font-size:1.2rem;" id="statMentor">Actif</p>
+          <p class="stat-card-meta neutral">visible dans le simulateur</p>
+        </article>
+        <article class="stat-card">
+          <p class="stat-card-label">Étudiants compatibles (démo)</p>
+          <p class="stat-card-value" id="statStudents">0</p>
+          <p class="stat-card-meta">pourraient bénéficier de votre aide</p>
+        </article>
+        <article class="stat-card">
+          <p class="stat-card-label">Compétences partagées</p>
+          <p class="stat-card-value" id="statSkills">0</p>
+          <p class="stat-card-meta neutral">sur votre profil</p>
+        </article>
+        <article class="stat-card">
+          <p class="stat-card-label">Demandes de mentorat</p>
+          <p class="stat-card-value">0</p>
+          <p class="stat-card-meta neutral">messagerie bientôt dispo</p>
+        </article>
+      </section>
+
+      <div class="dash-grid">
+        <section class="panel">
+          <div class="panel-header">
+            <div>
+              <h2>Votre profil mentor</h2>
+              <p>Ce que les étudiants voient (aperçu MVP).</p>
+            </div>
+            <span class="badge badge-violet">Alumni</span>
+          </div>
+          <div class="item-list">
+            <div class="list-item">
+              <div>
+                <p class="list-item-title" id="alumniRole">Poste : —</p>
+                <p class="list-item-meta" id="alumniCompany">Entreprise : —</p>
+                <p class="list-item-meta" id="alumniDegree" style="margin-top:4px;">Diplôme : —</p>
+              </div>
+            </div>
+            <div class="list-item">
+              <div>
+                <p class="list-item-title">Compétences que vous pouvez transmettre</p>
+                <p class="list-item-meta" id="alumniSkills">—</p>
+              </div>
+            </div>
+            <div class="list-item">
+              <div>
+                <p class="list-item-title">Bio</p>
+                <p class="list-item-meta" id="alumniBio">—</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-header">
+            <div>
+              <h2>Étudiants que vous pourriez aider</h2>
+              <p>Matching simple basé sur le domaine et les compétences.</p>
+            </div>
+            <span class="badge badge-info">Démo</span>
+          </div>
+          <div class="item-list" id="studentsList">
+            <div class="empty-state">Aucun étudiant compatible pour le moment.</div>
+          </div>
+          <p class="form-hint" style="margin-top:14px;">La prise de contact sera disponible dans une prochaine version (fonction "Bientôt disponible").</p>
+        </section>
+      </div>
+
+      <div class="dash-grid">
+        <section class="panel">
+          <div class="panel-header">
+            <div>
+              <h2>Comment contribuer</h2>
+              <p>Actions utiles dès maintenant.</p>
+            </div>
+          </div>
+          <div class="check-list">
+            <div class="check-item">
+              <span class="check-bullet done">✓</span>
+              <div><strong>Être visible comme mentor</strong><p>Votre profil apparaît dans les recommandations du simulateur étudiant.</p></div>
+            </div>
+            <div class="check-item">
+              <span class="check-bullet">2</span>
+              <div><strong>Partager votre parcours</strong><p>Aidez les étudiants à comprendre les étapes vers votre métier (via le simulateur, étape 7).</p></div>
+            </div>
+            <div class="check-item">
+              <span class="check-bullet">3</span>
+              <div><strong>Répondre aux demandes</strong><p>La messagerie de mentorat sera ajoutée dans une prochaine version.</p></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-header">
+            <div>
+              <h2>Ressources utiles (démo)</h2>
+              <p>Idées à partager avec les étudiants.</p>
+            </div>
+          </div>
+          <div class="item-list">
+            <div class="list-item">
+              <div>
+                <p class="list-item-title">Conseil parcours embarqué</p>
+                <p class="list-item-meta">Commencer par C + microcontrôleur, puis RTOS et protocoles (I2C/SPI/CAN).</p>
+              </div>
+              <button class="btn btn-sm btn-ghost card-soon-btn" data-soon="Partage de ressources">Partager</button>
+            </div>
+            <div class="list-item">
+              <div>
+                <p class="list-item-title">Conseil projet</p>
+                <p class="list-item-meta">Un projet capteurs + documentation GitHub vaut souvent plus qu'une longue liste de cours.</p>
+              </div>
+              <button class="btn btn-sm btn-ghost card-soon-btn" data-soon="Partage de ressources">Partager</button>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script src="../js/data.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/guard.js"></script>
+  <script src="../js/dashboard-common.js"></script>
+  <script>
+    const user = initDashboardPage(["alumni"]);
+    if (user) {
+      document.getElementById("helloName").textContent = user.name.split(" ")[0];
+      const profile = getAlumniProfile(user.id) || {};
+      const skills = profile.skills || [];
+
+      document.getElementById("statSkills").textContent = skills.length;
+      document.getElementById("statMentor").textContent = profile.mentoring ? "Actif" : "Inactif";
+      const badge = document.getElementById("mentorBadge");
+      badge.textContent = profile.mentoring ? "Mentor disponible" : "Mentor indisponible";
+      badge.className = "badge " + (profile.mentoring ? "badge-success" : "badge-soon");
+
+      document.getElementById("alumniRole").textContent = "Poste : " + (profile.currentRole || "à renseigner");
+      document.getElementById("alumniCompany").textContent = "Entreprise : " + (profile.company || "à renseigner");
+      document.getElementById("alumniDegree").textContent = "Diplôme : " + (profile.degree || "à renseigner");
+      document.getElementById("alumniSkills").textContent = skills.length ? skills.join(", ") : "Aucune compétence renseignée.";
+      document.getElementById("alumniBio").textContent = profile.bio || "Aucune bio renseignée.";
+
+      // Étudiants compatibles (démo simple)
+      const db = getDB();
+      const students = (db.users || []).filter(function (u) { return u.role === "student"; });
+      document.getElementById("statStudents").textContent = students.length;
+
+      const container = document.getElementById("studentsList");
+      if (students.length === 0) {
+        container.innerHTML = '<div class="empty-state">Aucun étudiant pour le moment.</div>';
+      } else {
+        container.innerHTML = students.map(function (s) {
+          const p = getStudentProfile(s.id) || {};
+          const studentSkills = (p.skills || []).map(function (x) { return x.toLowerCase(); });
+          const alumniSkills = skills.map(function (x) { return x.toLowerCase(); });
+          let match = 0;
+          alumniSkills.forEach(function (as) { if (studentSkills.some(function (ss) { return ss.indexOf(as) !== -1 || as.indexOf(ss) !== -1; })) match++; });
+          return '<div class="list-item">' +
+            '<div>' +
+              '<p class="list-item-title">' + escapeHtml(s.name) + '</p>' +
+              '<p class="list-item-meta">' + escapeHtml(p.degree || "") + (p.objective ? ' · Objectif : ' + escapeHtml(p.objective) : '') + '</p>' +
+              '<p class="list-item-meta" style="margin-top:4px;">Compétences : ' + escapeHtml((p.skills || []).join(", ") || "—") + '</p>' +
+            '</div>' +
+            '<div class="list-item-right"><span class="badge ' + (match > 0 ? "badge-success" : "badge-info") + '">' + (match > 0 ? "Compatible" : "À découvrir") + '</span></div>' +
+          '</div>';
+        }).join("");
+      }
+    }
+
+    initSoonButtons();
+  </script>
+</body>
+</html>

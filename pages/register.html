@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Créez votre compte SkillBridge : étudiant, entreprise, université ou alumni.">
+  <title>Créer un compte — SkillBridge</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/auth.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body class="auth-page">
+  <!-- Navbar simple -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a class="brand" href="../index.html" aria-label="SkillBridge accueil">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#4F6AF5"/><stop offset="100%" stop-color="#7C5CFC"/></linearGradient></defs>
+            <rect width="32" height="32" rx="10" fill="url(#lg)"/>
+            <path d="M9 11h5a3 3 0 010 6H9v-6z" fill="#fff" fill-opacity="0.95"/>
+            <path d="M18 15h5a3 3 0 010 6h-5v-6z" fill="#fff" fill-opacity="0.75"/>
+            <path d="M14 14h4v4h-4z" fill="#fff"/>
+          </svg>
+        </span>
+        <span class="brand-name">Skill<span class="brand-accent">Bridge</span></span>
+      </a>
+      <div class="nav-actions" style="display:flex;">
+        <a class="btn btn-ghost" href="../index.html">Accueil</a>
+        <a class="btn btn-outline" href="login.html">Se connecter</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="auth-layout">
+      <!-- Côté gauche -->
+      <div class="auth-side">
+        <p class="eyebrow"><span class="eyebrow-dot"></span>Rejoignez SkillBridge</p>
+        <h1>Créez le pont vers <span class="text-gradient">votre avenir</span></h1>
+        <p class="lead">
+          Un seul compte pour accéder à l'espace qui vous correspond. Étudiant, entreprise,
+          université ou alumni : SkillBridge vous aide à connecter les compétences aux opportunités.
+        </p>
+
+        <div class="auth-benefits">
+          <div class="auth-benefit">
+            <span class="auth-benefit-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 3 2 8l10 5 10-5-10-5Z" stroke="currentColor" stroke-width="1.6"/><path d="M6 10.5V14c0 0 2.5 3 6 3s6-3 6-3v-3.5" stroke="currentColor" stroke-width="1.6"/></svg>
+            </span>
+            <div>
+              <strong>Étudiants</strong>
+              <p>Construisez votre profil, analysez vos compétences et trouvez des offres.</p>
+            </div>
+          </div>
+          <div class="auth-benefit">
+            <span class="auth-benefit-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M3 7h18v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z" stroke="currentColor" stroke-width="1.6"/><path d="M8 7V5h8v2" stroke="currentColor" stroke-width="1.6"/></svg>
+            </span>
+            <div>
+              <strong>Entreprises</strong>
+              <p>Publiez des offres et repérez des profils alignés sur vos besoins.</p>
+            </div>
+          </div>
+          <div class="auth-benefit">
+            <span class="auth-benefit-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M16 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM8 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z" stroke="currentColor" stroke-width="1.6"/><path d="M3 19c0-2.5 2-4 5-4s5 1.5 5 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+            </span>
+            <div>
+              <strong>Université & Alumni</strong>
+              <p>Suivez l'adéquation formation-marché et accompagnez la nouvelle génération.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="auth-demo-box">
+          <h3>Note MVP (hackathon)</h3>
+          <p>Cette inscription est une <strong>démo locale</strong> : le compte est enregistré sur ce navigateur (localStorage). La structure est prête pour être branchée à Supabase Auth.</p>
+        </div>
+      </div>
+
+      <!-- Côté droit : formulaire -->
+      <div class="auth-card">
+        <div class="auth-card-header">
+          <h2>Créer un compte</h2>
+          <p>Déjà inscrit ? <a href="login.html">Se connecter</a></p>
+        </div>
+
+        <div id="formMessage" class="form-message" role="alert" aria-live="polite"></div>
+
+        <form id="registerForm" novalidate>
+          <!-- Choix du rôle -->
+          <div class="form-group">
+            <label class="form-label">Je suis...</label>
+            <div class="role-selector">
+              <div class="role-option">
+                <input type="radio" name="role" id="role-student" value="student">
+                <label for="role-student">
+                  <span class="role-radio" aria-hidden="true"></span>
+                  <span class="role-label">
+                    <strong>Étudiant</strong>
+                    <span>Je cherche un stage, une alternance ou un métier</span>
+                  </span>
+                </label>
+              </div>
+              <div class="role-option">
+                <input type="radio" name="role" id="role-company" value="company">
+                <label for="role-company">
+                  <span class="role-radio" aria-hidden="true"></span>
+                  <span class="role-label">
+                    <strong>Entreprise</strong>
+                    <span>Je publie des offres et recrute des talents</span>
+                  </span>
+                </label>
+              </div>
+              <div class="role-option">
+                <input type="radio" name="role" id="role-university" value="university">
+                <label for="role-university">
+                  <span class="role-radio" aria-hidden="true"></span>
+                  <span class="role-label">
+                    <strong>Université</strong>
+                    <span>Je suis l'insertion et les compétences</span>
+                  </span>
+                </label>
+              </div>
+              <div class="role-option">
+                <input type="radio" name="role" id="role-alumni" value="alumni">
+                <label for="role-alumni">
+                  <span class="role-radio" aria-hidden="true"></span>
+                  <span class="role-label">
+                    <strong>Alumni</strong>
+                    <span>Je veux mentorer et partager mon parcours</span>
+                  </span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <!-- Champs communs -->
+          <div class="form-group">
+            <label class="form-label" for="name">Nom complet / Nom de l'organisation *</label>
+            <input class="form-input" type="text" id="name" name="name" placeholder="Ex: Nadia Benali ou Atlas Tech Industries" required>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="email">Adresse email *</label>
+              <input class="form-input" type="email" id="email" name="email" placeholder="vous@exemple.com" autocomplete="email" required>
+            </div>
+            <div class="form-group" data-role-group="company">
+              <label class="form-label" for="sector">Secteur d'activité *</label>
+              <input class="form-input" type="text" id="sector" name="sector" placeholder="Ex: Industrie, IoT..." data-required-for="company">
+            </div>
+            <div class="form-group" data-role-group="student">
+              <label class="form-label" for="degree">Diplôme / niveau *</label>
+              <input class="form-input" type="text" id="degree" name="degree" placeholder="Ex: Licence Génie Industriel" data-required-for="student">
+            </div>
+            <div class="form-group" data-role-group="university">
+              <label class="form-label" for="department">Département / filière *</label>
+              <input class="form-input" type="text" id="department" name="department" placeholder="Ex: Génie Industriel" data-required-for="university">
+            </div>
+            <div class="form-group" data-role-group="alumni">
+              <label class="form-label" for="currentRole">Poste actuel *</label>
+              <input class="form-input" type="text" id="currentRole" name="currentRole" placeholder="Ex: Ingénieur systèmes embarqués" data-required-for="alumni">
+            </div>
+          </div>
+
+          <!-- Champs spécifiques -->
+          <div class="form-row" data-role-group="student">
+            <div class="form-group">
+              <label class="form-label" for="specialty">Spécialité</label>
+              <input class="form-input" type="text" id="specialty" name="specialty" placeholder="Ex: Automatisation et systèmes">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="objective">Objectif métier</label>
+              <input class="form-input" type="text" id="objective" name="objective" placeholder="Ex: Ingénieur systèmes embarqués">
+            </div>
+          </div>
+
+          <div class="form-group" data-role-group="alumni">
+            <label class="form-label" for="companyName">Entreprise actuelle (optionnel)</label>
+            <input class="form-input" type="text" id="companyName" name="companyName" placeholder="Ex: NovaIoT">
+          </div>
+
+          <!-- Mot de passe -->
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="password">Mot de passe *</label>
+              <div class="password-wrap">
+                <input class="form-input" type="password" id="password" name="password" placeholder="Au moins 6 caractères" autocomplete="new-password" required>
+                <button type="button" class="password-toggle" data-toggle-password="password" aria-label="Afficher le mot de passe">Voir</button>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="passwordConfirm">Confirmer le mot de passe *</label>
+              <div class="password-wrap">
+                <input class="form-input" type="password" id="passwordConfirm" name="passwordConfirm" placeholder="Répétez le mot de passe" autocomplete="new-password" required>
+                <button type="button" class="password-toggle" data-toggle-password="passwordConfirm" aria-label="Afficher le mot de passe">Voir</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-footer">
+            <button type="submit" class="btn btn-primary btn-block">Créer mon compte</button>
+            <p class="form-note">
+              En créant un compte, vous utilisez la version démo locale du MVP (données stockées sur ce navigateur).
+            </p>
+          </div>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <!-- Scripts : données -> API -> auth -->
+  <script src="../js/data.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/auth.js"></script>
+</body>
+</html>

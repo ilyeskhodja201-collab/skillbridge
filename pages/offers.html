@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Offres — SkillBridge</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/dashboard.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body class="dash-page">
+  <div class="dash-layout">
+    <aside class="dash-sidebar" id="dashSidebar">
+      <div class="dash-brand">
+        <a class="brand" href="../index.html" aria-label="SkillBridge accueil">
+          <span class="brand-icon" aria-hidden="true">
+            <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#4F6AF5"/><stop offset="100%" stop-color="#7C5CFC"/></linearGradient></defs>
+              <rect width="32" height="32" rx="10" fill="url(#lg)"/>
+              <path d="M9 11h5a3 3 0 010 6H9v-6z" fill="#fff" fill-opacity="0.95"/>
+              <path d="M18 15h5a3 3 0 010 6h-5v-6z" fill="#fff" fill-opacity="0.75"/>
+              <path d="M14 14h4v4h-4z" fill="#fff"/>
+            </svg>
+          </span>
+          <span class="brand-name">Skill<span class="brand-accent">Bridge</span></span>
+        </a>
+      </div>
+
+      <div>
+        <p class="sidebar-section-label">Navigation</p>
+        <nav class="dash-nav" aria-label="Navigation">
+          <a id="navDashboard" href="dashboard-student.html">Tableau de bord</a>
+          <a class="active" href="offers.html">Offres</a>
+          <a id="navProfile" href="profile.html" style="display:none;">Mon profil</a>
+          <a id="navCreateOffer" href="offer-create.html" style="display:none;">Publier une offre</a>
+          <a id="navApplications" href="applications.html" style="display:none;">Candidatures</a>
+        </nav>
+      </div>
+
+      <div class="sidebar-spacer"></div>
+
+      <div class="sidebar-user">
+        <div class="sidebar-avatar" id="userAvatar">SB</div>
+        <div>
+          <p class="sidebar-user-name" id="userName">Utilisateur</p>
+          <p class="sidebar-user-role" id="userRole">Rôle</p>
+        </div>
+      </div>
+      <button class="logout-btn" id="logoutBtn" type="button">Se déconnecter</button>
+    </aside>
+
+    <main class="dash-main">
+      <div class="dash-topbar">
+        <div class="dash-title">
+          <p class="eyebrow"><span class="eyebrow-dot"></span>Offres & opportunités</p>
+          <h1>Offres disponibles</h1>
+          <p>Découvrez les stages, alternances et opportunités publiés par les entreprises.</p>
+        </div>
+        <div class="dash-topbar-actions">
+          <a class="btn btn-outline" id="backDashboardLink" href="dashboard-student.html">Retour dashboard</a>
+          <a class="btn btn-primary" id="createOfferBtn" href="offer-create.html" style="display:none;">Publier une offre</a>
+        </div>
+      </div>
+
+      <div id="pageNotice" class="notice" style="display:none;"></div>
+      <div id="offersRoleNote" class="notice info"></div>
+
+      <section class="panel" style="margin-bottom:20px;">
+        <div class="panel-header" style="margin-bottom:14px;">
+          <div>
+            <h2>Rechercher une offre</h2>
+            <p>Filtrez par mot-clé, type ou lieu.</p>
+          </div>
+          <span class="badge badge-info" id="offersCount">0 offre(s)</span>
+        </div>
+
+        <div class="filter-bar">
+          <div class="filter-group" style="flex:2;">
+            <label for="offerSearch">Recherche</label>
+            <input type="text" id="offerSearch" placeholder="Ex: embarqué, C, IoT, Atlas...">
+          </div>
+          <div class="filter-group">
+            <label for="offerType">Type</label>
+            <select id="offerType">
+              <option value="">Tous les types</option>
+            </select>
+          </div>
+          <div class="filter-group">
+            <label for="offerLocation">Lieu</label>
+            <input type="text" id="offerLocation" placeholder="Ex: Lyon">
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <div class="offers-grid" id="offersList">
+          <div class="empty-state">Chargement des offres...</div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="../js/data.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/guard.js"></script>
+  <script src="../js/dashboard-common.js"></script>
+  <script src="../js/offers.js"></script>
+  <script>
+    // Ajuste la navigation selon le rôle (petit complément après init)
+    document.addEventListener("DOMContentLoaded", function () {
+      const user = getCurrentUser();
+      if (!user) return;
+      const dash = document.getElementById("navDashboard");
+      if (dash) dash.href = getDashboardUrl(user.role);
+
+      if (user.role === "student") {
+        document.getElementById("navProfile").style.display = "flex";
+      }
+      if (user.role === "company") {
+        document.getElementById("navCreateOffer").style.display = "flex";
+        document.getElementById("navApplications").style.display = "flex";
+      }
+    });
+  </script>
+</body>
+</html>

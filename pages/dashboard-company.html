@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Espace Entreprise — SkillBridge</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/dashboard.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body class="dash-page">
+  <div class="dash-layout">
+    <aside class="dash-sidebar" id="dashSidebar">
+      <div class="dash-brand">
+        <a class="brand" href="../index.html" aria-label="SkillBridge accueil">
+          <span class="brand-icon" aria-hidden="true">
+            <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#4F6AF5"/><stop offset="100%" stop-color="#7C5CFC"/></linearGradient></defs>
+              <rect width="32" height="32" rx="10" fill="url(#lg)"/>
+              <path d="M9 11h5a3 3 0 010 6H9v-6z" fill="#fff" fill-opacity="0.95"/>
+              <path d="M18 15h5a3 3 0 010 6h-5v-6z" fill="#fff" fill-opacity="0.75"/>
+              <path d="M14 14h4v4h-4z" fill="#fff"/>
+            </svg>
+          </span>
+          <span class="brand-name">Skill<span class="brand-accent">Bridge</span></span>
+        </a>
+      </div>
+
+      <div>
+        <p class="sidebar-section-label">Espace entreprise</p>
+        <nav class="dash-nav" aria-label="Navigation entreprise">
+          <a class="active" href="dashboard-company.html">Tableau de bord</a>
+          <a href="offer-create.html">Publier une offre</a>
+          <a href="offers.html">Offres</a>
+          <a href="applications.html">Candidatures</a>
+        </nav>
+      </div>
+
+      <div class="sidebar-spacer"></div>
+
+      <div class="sidebar-user">
+        <div class="sidebar-avatar" id="userAvatar">E</div>
+        <div>
+          <p class="sidebar-user-name" id="userName">Entreprise</p>
+          <p class="sidebar-user-role" id="userRole">Entreprise</p>
+        </div>
+      </div>
+      <button class="logout-btn" id="logoutBtn" type="button">Se déconnecter</button>
+    </aside>
+
+    <main class="dash-main">
+      <div class="dash-topbar">
+        <div class="dash-title">
+          <p class="eyebrow"><span class="eyebrow-dot"></span>Espace entreprise</p>
+          <h1>Bonjour, <span id="helloName" class="text-gradient">...</span></h1>
+          <p id="companySubtitle">Gérez vos offres et suivez les candidatures reçues.</p>
+        </div>
+        <div class="dash-topbar-actions">
+          <a class="btn btn-outline" href="applications.html">Voir les candidatures</a>
+          <a class="btn btn-primary" href="offer-create.html">Publier une offre</a>
+        </div>
+      </div>
+
+      <section class="stats-grid" aria-label="Indicateurs">
+        <article class="stat-card">
+          <p class="stat-card-label">Offres publiées</p>
+          <p class="stat-card-value" id="statOffers">0</p>
+          <p class="stat-card-meta neutral" id="statOffersMeta">par votre entreprise</p>
+        </article>
+        <article class="stat-card">
+          <p class="stat-card-label">Candidatures reçues</p>
+          <p class="stat-card-value" id="statApplications">0</p>
+          <p class="stat-card-meta" id="statApplicationsMeta">à consulter</p>
+        </article>
+        <article class="stat-card">
+          <p class="stat-card-label">Profils étudiants (démo)</p>
+          <p class="stat-card-value" id="statStudents">0</p>
+          <p class="stat-card-meta neutral">visibles sur la plateforme</p>
+        </article>
+        <article class="stat-card">
+          <p class="stat-card-label">Taux de réponse</p>
+          <p class="stat-card-value" style="font-size:1.4rem;">MVP</p>
+          <p class="stat-card-meta neutral">suivi simplifié</p>
+        </article>
+      </section>
+
+      <div class="dash-grid">
+        <section class="panel">
+          <div class="panel-header">
+            <div>
+              <h2>Mes offres</h2>
+              <p>Vos dernières offres publiées.</p>
+            </div>
+            <a class="panel-link" href="offer-create.html">+ Nouvelle offre</a>
+          </div>
+          <div class="item-list" id="companyOffersList">
+            <div class="empty-state">Chargement...</div>
+          </div>
+          <p class="form-hint" style="margin-top:14px;">La création d'offre sera pleinement fonctionnelle à l'étape 5. Le lien ouvre déjà la page dédiée.</p>
+        </section>
+
+        <section class="panel">
+          <div class="panel-header">
+            <div>
+              <h2>Candidatures récentes</h2>
+              <p>Les derniers candidats sur vos offres.</p>
+            </div>
+            <a class="panel-link" href="applications.html">Voir tout</a>
+          </div>
+          <div class="item-list" id="companyAppsList">
+            <div class="empty-state">Aucune candidature pour le moment.</div>
+          </div>
+        </section>
+      </div>
+
+      <div class="dash-grid">
+        <section class="panel">
+          <div class="panel-header">
+            <div>
+              <h2>Conseils recrutement (MVP)</h2>
+              <p>Bonnes pratiques pour attirer les bons profils.</p>
+            </div>
+            <span class="badge badge-info">Conseil</span>
+          </div>
+          <div class="check-list">
+            <div class="check-item">
+              <span class="check-bullet done">✓</span>
+              <div><strong>Décrivez les compétences attendues</strong><p>Les étudiants comparent leurs compétences aux vôtres (Skill Gap Radar).</p></div>
+            </div>
+            <div class="check-item">
+              <span class="check-bullet">2</span>
+              <div><strong>Précisez le type de mission</strong><p>Stage, alternance ou projet : cela aide le matching.</p></div>
+            </div>
+            <div class="check-item">
+              <span class="check-bullet">3</span>
+              <div><strong>Consultez les candidatures rapidement</strong><p>Un suivi clair améliore l'expérience candidat.</p></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-header">
+            <div>
+              <h2>Aperçu profil entreprise</h2>
+              <p>Informations visibles côté plateforme.</p>
+            </div>
+          </div>
+          <div class="item-list">
+            <div class="list-item">
+              <div>
+                <p class="list-item-title" id="companyName">Entreprise</p>
+                <p class="list-item-meta" id="companyMeta">Secteur —</p>
+              </div>
+              <span class="badge badge-violet">Entreprise</span>
+            </div>
+            <div class="list-item">
+              <div>
+                <p class="list-item-title">Prochaine étape</p>
+                <p class="list-item-meta">Publiez une offre pour recevoir des candidatures d'étudiants qualifiés.</p>
+              </div>
+              <a class="btn btn-sm btn-outline" href="offer-create.html">Publier</a>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script src="../js/data.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/guard.js"></script>
+  <script src="../js/dashboard-common.js"></script>
+  <script>
+    const user = initDashboardPage(["company"]);
+    if (user) {
+      document.getElementById("helloName").textContent = user.name.split(" ")[0];
+
+      const companyProfile = getCompanyProfile(user.id) || {};
+      document.getElementById("companyName").textContent = companyProfile.companyName || user.name;
+      document.getElementById("companyMeta").textContent = (companyProfile.sector || "Secteur à renseigner") + (companyProfile.location ? " · " + companyProfile.location : "");
+
+      const data = getCompanyDashboardData(user.id);
+      const offers = data.offers || [];
+      const applications = data.applications || [];
+
+      document.getElementById("statOffers").textContent = offers.length;
+      document.getElementById("statApplications").textContent = applications.length;
+      document.getElementById("statApplicationsMeta").textContent = applications.length > 0 ? "dont " + applications.length + " à consulter" : "aucune pour l'instant";
+
+      // Compte étudiants démo
+      const db = getDB();
+      const studentCount = (db.users || []).filter(function (u) { return u.role === "student"; }).length;
+      document.getElementById("statStudents").textContent = studentCount;
+
+      // Offres
+      const offersList = document.getElementById("companyOffersList");
+      if (offers.length === 0) {
+        offersList.innerHTML = '<div class="empty-state">Aucune offre publiée pour le moment. <a href="offer-create.html" style="color:var(--blue-600); font-weight:600;">Publier une offre</a> (étape 5).</div>';
+      } else {
+        offersList.innerHTML = offers.slice(0, 4).map(function (o) {
+          const appCount = getApplicationsForOffer(o.id).length;
+          return '<div class="list-item">' +
+            '<div>' +
+              '<p class="list-item-title">' + escapeHtml(o.title) + '</p>' +
+              '<p class="list-item-meta">' + escapeHtml(o.location) + ' · ' + escapeHtml(o.type) + ' · ' + escapeHtml(o.duration || "") + '</p>' +
+              '<p class="list-item-meta" style="margin-top:4px;">' + appCount + ' candidature(s)</p>' +
+            '</div>' +
+            '<div class="list-item-right"><span class="badge badge-info">' + escapeHtml(o.status === "open" ? "Ouverte" : o.status) + '</span></div>' +
+          '</div>';
+        }).join("");
+      }
+
+      // Candidatures
+      const appsList = document.getElementById("companyAppsList");
+      if (applications.length === 0) {
+        appsList.innerHTML = '<div class="empty-state">Aucune candidature reçue pour le moment. Les candidatures apparaîtront ici (étape 5).</div>';
+      } else {
+        appsList.innerHTML = applications.slice(0, 4).map(function (a) {
+          const offer = getOfferById(a.offerId);
+          const student = getUserById(a.studentId);
+          const profile = getStudentProfile(a.studentId);
+          return '<div class="list-item">' +
+            '<div>' +
+              '<p class="list-item-title">' + escapeHtml(student ? student.name : "Candidat") + '</p>' +
+              '<p class="list-item-meta">' + escapeHtml(offer ? offer.title : "Offre") + '</p>' +
+              '<p class="list-item-meta" style="margin-top:4px;">' + escapeHtml(profile ? (profile.degree || "") : "") + (profile && profile.objective ? ' · Objectif : ' + escapeHtml(profile.objective) : '') + '</p>' +
+            '</div>' +
+            '<div class="list-item-right"><span class="badge badge-success">' + escapeHtml(a.status) + '</span></div>' +
+          '</div>';
+        }).join("");
+      }
+    }
+  </script>
+</body>
+</html>

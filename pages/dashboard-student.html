@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Espace Étudiant — SkillBridge</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/dashboard.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body class="dash-page">
+  <div class="dash-layout">
+    <aside class="dash-sidebar" id="dashSidebar">
+      <div class="dash-brand">
+        <a class="brand" href="../index.html" aria-label="SkillBridge accueil">
+          <span class="brand-icon" aria-hidden="true">
+            <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#4F6AF5"/><stop offset="100%" stop-color="#7C5CFC"/></linearGradient></defs>
+              <rect width="32" height="32" rx="10" fill="url(#lg)"/>
+              <path d="M9 11h5a3 3 0 010 6H9v-6z" fill="#fff" fill-opacity="0.95"/>
+              <path d="M18 15h5a3 3 0 010 6h-5v-6z" fill="#fff" fill-opacity="0.75"/>
+              <path d="M14 14h4v4h-4z" fill="#fff"/>
+            </svg>
+          </span>
+          <span class="brand-name">Skill<span class="brand-accent">Bridge</span></span>
+        </a>
+      </div>
+
+      <div>
+        <p class="sidebar-section-label">Espace étudiant</p>
+        <nav class="dash-nav" aria-label="Navigation étudiant">
+          <a class="active" href="dashboard-student.html">Tableau de bord</a>
+          <a href="offers.html">Offres</a>
+          <a href="profile.html">Mon profil</a>
+          <a href="simulator.html">My Future Simulator</a>
+          <a href="assistant.html">SkillBridge AI</a>
+        </nav>
+      </div>
+
+      <div class="sidebar-spacer"></div>
+
+      <div class="sidebar-user">
+        <div class="sidebar-avatar" id="userAvatar">E</div>
+        <div>
+          <p class="sidebar-user-name" id="userName">Étudiant</p>
+          <p class="sidebar-user-role" id="userRole">Étudiant</p>
+        </div>
+      </div>
+      <button class="logout-btn" id="logoutBtn" type="button">Se déconnecter</button>
+    </aside>
+
+    <main class="dash-main">
+      <div class="dash-topbar">
+        <div class="dash-title">
+          <p class="eyebrow"><span class="eyebrow-dot"></span>Espace étudiant</p>
+          <h1>Bonjour, <span id="helloName" class="text-gradient">...</span></h1>
+          <p id="helloSubtitle">Suivez votre progression, vos candidatures et les prochaines actions pour atteindre votre objectif.</p>
+        </div>
+        <div class="dash-topbar-actions">
+          <a class="btn btn-outline" href="profile.html">Compléter mon profil</a>
+          <a class="btn btn-primary" href="simulator.html">Lancer le simulateur</a>
+        </div>
+      </div>
+
+      <section class="stats-grid" aria-label="Indicateurs">
+        <article class="stat-card">
+          <p class="stat-card-label">Candidatures</p>
+          <p class="stat-card-value" id="statApplications">0</p>
+          <p class="stat-card-meta neutral" id="statApplicationsMeta">suivies sur la plateforme</p>
+        </article>
+        <article class="stat-card">
+          <p class="stat-card-label">Offres disponibles</p>
+          <p class="stat-card-value" id="statOffers">0</p>
+          <p class="stat-card-meta" id="statOffersMeta">à explorer</p>
+        </article>
+        <article class="stat-card">
+          <p class="stat-card-label">Compétences</p>
+          <p class="stat-card-value" id="statSkills">0</p>
+          <p class="stat-card-meta neutral">renseignées dans le profil</p>
+        </article>
+        <article class="stat-card">
+          <p class="stat-card-label">Progression profil</p>
+          <p class="stat-card-value" id="statProfile">0%</p>
+          <p class="stat-card-meta neutral" id="statProfileMeta">complétez votre profil</p>
+        </article>
+      </section>
+
+      <div class="dash-grid">
+        <section class="panel">
+          <div class="panel-header">
+            <div>
+              <h2>Offres recommandées pour vous</h2>
+              <p id="recoSubtitle">Basées sur vos compétences et votre objectif (matching simple).</p>
+            </div>
+            <a class="panel-link" href="offers.html">Voir tout</a>
+          </div>
+          <div class="item-list" id="recommendedOffers">
+            <div class="empty-state">Chargement...</div>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-header">
+            <div>
+              <h2>Prochaines actions</h2>
+              <p>Un plan simple pour avancer.</p>
+            </div>
+          </div>
+          <div class="check-list" id="nextActions">
+            <!-- rempli en JS -->
+          </div>
+        </section>
+      </div>
+
+      <div class="dash-grid">
+        <section class="panel">
+          <div class="panel-header">
+            <div>
+              <h2>Mes candidatures</h2>
+              <p>Suivi de vos dernières candidatures.</p>
+            </div>
+            <a class="panel-link" href="offers.html">Trouver une offre</a>
+          </div>
+          <div class="item-list" id="applicationsList">
+            <div class="empty-state">Aucune candidature pour le moment.</div>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-header">
+            <div>
+              <h2>Mentors alumni recommandés</h2>
+              <p>Des personnes qui peuvent vous guider.</p>
+            </div>
+            <span class="badge badge-info">Démo</span>
+          </div>
+          <div class="item-list" id="mentorsList">
+            <div class="empty-state">Aucun mentor recommandé pour l'instant.</div>
+          </div>
+          <p class="form-hint" style="margin-top:14px;">La messagerie mentor sera disponible plus tard. Pour l'instant, les recommandations sont affichées à titre d'orientation.</p>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script src="../js/data.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/guard.js"></script>
+  <script src="../js/dashboard-common.js"></script>
+  <script>
+    const user = initDashboardPage(["student"]);
+    if (user) {
+      const firstName = user.name.split(" ")[0];
+      document.getElementById("helloName").textContent = firstName;
+
+      const data = getStudentDashboardData(user.id);
+      const profile = data.profile || {};
+      const skills = profile.skills || [];
+      const applications = data.applications || [];
+      const offers = data.offers || [];
+
+      // Sous-titre personnalisé
+      if (profile.objective) {
+        document.getElementById("helloSubtitle").textContent = "Objectif actuel : " + profile.objective + ". Voici vos prochaines étapes.";
+      }
+
+      // Stats
+      document.getElementById("statApplications").textContent = applications.length;
+      document.getElementById("statOffers").textContent = offers.length;
+      document.getElementById("statSkills").textContent = skills.length;
+      const completion = computeStudentProfileCompletion(user, profile);
+      document.getElementById("statProfile").textContent = completion + "%";
+      document.getElementById("statProfileMeta").textContent = completion >= 80 ? "profil bien renseigné" : "complétez votre profil";
+      if (completion >= 80) document.getElementById("statProfileMeta").className = "stat-card-meta";
+
+      // Offres recommandées
+      const recos = getRecommendedOffersForStudent(profile, 3);
+      const recoContainer = document.getElementById("recommendedOffers");
+      if (recos.length === 0) {
+        recoContainer.innerHTML = '<div class="empty-state">Aucune offre disponible pour le moment.</div>';
+      } else {
+        recoContainer.innerHTML = recos.map(function (item) {
+          const o = item.offer;
+          const matchLabel = item.score >= 4 ? "Très compatible" : (item.score >= 2 ? "Compatible" : "À découvrir");
+          const badgeClass = item.score >= 4 ? "badge-success" : (item.score >= 2 ? "badge-info" : "badge-soon");
+          return '<div class="list-item">' +
+            '<div>' +
+              '<p class="list-item-title">' + escapeHtml(o.title) + '</p>' +
+              '<p class="list-item-meta">' + escapeHtml(o.companyName) + ' · ' + escapeHtml(o.location) + ' · ' + escapeHtml(o.type) + '</p>' +
+              '<p class="list-item-meta" style="margin-top:4px;">Compétences : ' + escapeHtml((o.skills || []).slice(0,4).join(", ")) + '</p>' +
+            '</div>' +
+            '<div class="list-item-right"><span class="badge ' + badgeClass + '">' + matchLabel + '</span></div>' +
+          '</div>';
+        }).join("");
+      }
+
+      // Candidatures
+      const appsContainer = document.getElementById("applicationsList");
+      if (applications.length === 0) {
+        appsContainer.innerHTML = '<div class="empty-state">Aucune candidature pour le moment. <a href="offers.html" style="color:var(--blue-600); font-weight:600;">Voir les offres</a></div>';
+      } else {
+        appsContainer.innerHTML = applications.slice(0, 3).map(function (a) {
+          const offer = getOfferById(a.offerId);
+          return '<div class="list-item">' +
+            '<div>' +
+              '<p class="list-item-title">' + escapeHtml(offer ? offer.title : "Offre") + '</p>' +
+              '<p class="list-item-meta">' + escapeHtml(offer ? offer.companyName : "") + ' · Candidature du ' + escapeHtml(formatDate(a.createdAt)) + '</p>' +
+            '</div>' +
+            '<div class="list-item-right"><span class="badge badge-success">' + escapeHtml(a.status) + '</span></div>' +
+          '</div>';
+        }).join("");
+      }
+
+      // Mentors
+      const mentors = getRecommendedMentorsForStudent(profile, 2);
+      const mentorsContainer = document.getElementById("mentorsList");
+      if (mentors.length > 0) {
+        mentorsContainer.innerHTML = mentors.map(function (item) {
+          const m = item.mentor;
+          return '<div class="list-item">' +
+            '<div>' +
+              '<p class="list-item-title">' + escapeHtml(m.name) + '</p>' +
+              '<p class="list-item-meta">' + escapeHtml(m.currentRole) + ' chez ' + escapeHtml(m.company || "—") + '</p>' +
+              '<p class="list-item-meta" style="margin-top:4px;">Compétences : ' + escapeHtml((m.skills || []).slice(0,4).join(", ")) + '</p>' +
+            '</div>' +
+            '<div class="list-item-right"><span class="badge badge-violet">Mentor</span></div>' +
+          '</div>';
+        }).join("");
+      }
+
+      // Prochaines actions (dynamiques simples)
+      const actions = [];
+      actions.push({
+        done: completion >= 80,
+        title: "Compléter mon profil",
+        text: completion >= 80 ? "Profil bien renseigné. Vous pouvez encore l'améliorer." : "Ajoutez vos compétences, projets et objectif (profil à " + completion + "%).",
+        link: "profile.html"
+      });
+      actions.push({
+        done: applications.length > 0,
+        title: "Postuler à une offre",
+        text: applications.length > 0 ? "Vous avez déjà " + applications.length + " candidature(s). Continuez !" : "Explorez les offres et envoyez votre première candidature.",
+        link: "offers.html"
+      });
+      actions.push({
+        done: false,
+        title: "Lancer My Future Simulator",
+        text: "Obtenez un plan d'action personnalisé pour votre objectif métier.",
+        link: "simulator.html"
+      });
+      actions.push({
+        done: false,
+        title: "Demander conseil à SkillBridge AI",
+        text: "Posez une question sur vos compétences ou votre parcours (assistant IA).",
+        link: "assistant.html"
+      });
+
+      document.getElementById("nextActions").innerHTML = actions.map(function (a, i) {
+        return '<div class="check-item">' +
+          '<span class="check-bullet ' + (a.done ? 'done' : '') + '">' + (a.done ? '✓' : (i + 1)) + '</span>' +
+          '<div>' +
+            '<strong>' + escapeHtml(a.title) + '</strong>' +
+            '<p>' + escapeHtml(a.text) + ' <a href="' + a.link + '" style="color:var(--blue-600); font-weight:600;">Ouvrir</a></p>' +
+          '</div>' +
+        '</div>';
+      }).join("");
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,662 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="SkillBridge - La plateforme qui relie étudiants, entreprises, université et alumni pour construire des parcours professionnels concrets.">
+  <title>SkillBridge — Reliez vos compétences à votre avenir</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <!-- ================= NAVBAR ================= -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a class="brand" href="index.html" aria-label="SkillBridge accueil">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="lg" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#4F6AF5"/>
+                <stop offset="100%" stop-color="#7C5CFC"/>
+              </linearGradient>
+            </defs>
+            <rect width="32" height="32" rx="10" fill="url(#lg)"/>
+            <path d="M9 11h5a3 3 0 010 6H9v-6z" fill="#fff" fill-opacity="0.95"/>
+            <path d="M18 15h5a3 3 0 010 6h-5v-6z" fill="#fff" fill-opacity="0.75"/>
+            <path d="M14 14h4v4h-4z" fill="#fff"/>
+          </svg>
+        </span>
+        <span class="brand-name">Skill<span class="brand-accent">Bridge</span></span>
+      </a>
+
+      <button class="nav-toggle" id="navToggle" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="navMenu">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="nav-menu" id="navMenu" aria-label="Navigation principale">
+        <a class="nav-link" href="#probleme">Le problème</a>
+        <a class="nav-link" href="#solution">La solution</a>
+        <a class="nav-link" href="#espaces">Espaces</a>
+        <a class="nav-link" href="#simulateur">My Future Simulator</a>
+        <a class="nav-link" href="#innovations">Innovations</a>
+      </nav>
+
+      <div class="nav-actions" id="navActions">
+        <a class="btn btn-ghost" href="pages/login.html">Se connecter</a>
+        <a class="btn btn-primary" href="pages/register.html">Rejoindre</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= HERO ================= -->
+  <section class="hero" id="accueil">
+    <div class="hero-bg" aria-hidden="true">
+      <span class="orb orb-1"></span>
+      <span class="orb orb-2"></span>
+      <span class="grid-dots"></span>
+    </div>
+    <div class="container hero-inner">
+      <div class="hero-text">
+        <p class="eyebrow">
+          <span class="eyebrow-dot"></span>
+          La plateforme qui connecte les talents au monde réel
+          <span class="badge badge-info" style="margin-left:8px;">MVP Hackathon</span>
+        </p>
+        <h1 class="hero-title">
+          Transformez vos compétences en
+          <span class="text-gradient">opportunités concrètes</span>
+        </h1>
+        <p class="hero-lead">
+          SkillBridge relie étudiants, entreprises, université et alumni sur une seule plateforme.
+          Identifiez vos forces, comblez vos lacunes et construisez le parcours qui vous mène
+          au métier que vous visez — avec l'aide de l'IA.
+        </p>
+        <div class="hero-cta">
+          <a class="btn btn-primary btn-lg" href="pages/register.html">
+            Créer mon compte
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-5 5 5-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <a class="btn btn-outline btn-lg" href="#simulateur">
+            Découvrir le simulateur
+          </a>
+        </div>
+        <div class="hero-trust">
+          <div class="trust-avatars" aria-hidden="true">
+            <span class="avatar" style="background:#4F6AF5;">N</span>
+            <span class="avatar" style="background:#7C5CFC;">Y</span>
+            <span class="avatar" style="background:#3BBFA0;">A</span>
+            <span class="avatar" style="background:#F59E6C;">S</span>
+          </div>
+          <p>Conçu pour les étudiants, entreprises, universités et alumni</p>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="mockup-card mockup-main">
+          <div class="mockup-header">
+            <span class="mockup-dot red"></span>
+            <span class="mockup-dot yellow"></span>
+            <span class="mockup-dot green"></span>
+            <span class="mockup-title">Mon parcours — SkillBridge</span>
+          </div>
+          <div class="mockup-body">
+            <div class="mockup-profile">
+              <div class="mockup-avatar">NB</div>
+              <div>
+                <p class="mockup-name">Nadia Benali</p>
+                <p class="mockup-role">Licence Génie Industriel · Objectif : Systèmes embarqués</p>
+              </div>
+              <span class="badge badge-success">78% prêt</span>
+            </div>
+            <div class="mockup-section">
+              <p class="mockup-label">Compétences clés</p>
+              <div class="skill-bars">
+                <div class="skill-bar-row">
+                  <span>Langage C</span>
+                  <div class="bar"><div class="bar-fill" style="width:75%"></div></div>
+                  <span class="bar-val">75%</span>
+                </div>
+                <div class="skill-bar-row">
+                  <span>Microcontrôleurs</span>
+                  <div class="bar"><div class="bar-fill" style="width:60%"></div></div>
+                  <span class="bar-val">60%</span>
+                </div>
+                <div class="skill-bar-row">
+                  <span>Temps réel (RTOS)</span>
+                  <div class="bar"><div class="bar-fill warn" style="width:25%"></div></div>
+                  <span class="bar-val">25%</span>
+                </div>
+              </div>
+            </div>
+            <div class="mockup-reco">
+              <div class="reco-icon" aria-hidden="true">âœ¦</div>
+              <div>
+                <p class="reco-title">Recommandation IA</p>
+                <p class="reco-text">3 offres et 2 mentors correspondent à ton profil.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="floating-card floating-card-1">
+          <span class="fc-icon" aria-hidden="true">ðŸŽ¯</span>
+          <div>
+            <p class="fc-title">Objectif atteint</p>
+            <p class="fc-text">+2 compétences ce mois-ci</p>
+          </div>
+        </div>
+        <div class="floating-card floating-card-2">
+          <span class="fc-icon" aria-hidden="true">ðŸ¤</span>
+          <div>
+            <p class="fc-title">Nouveau match</p>
+            <p class="fc-text">Un alumni peut vous mentorat</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= STATS ================= -->
+  <div class="stats-bar">
+    <div class="container stats-inner">
+      <div class="stat">
+        <p class="stat-num">4</p>
+        <p class="stat-label">Espaces dédiés par rôle</p>
+      </div>
+      <div class="stat">
+        <p class="stat-num">1</p>
+        <p class="stat-label">Parcours personnalisé par l'IA</p>
+      </div>
+      <div class="stat">
+        <p class="stat-num">100%</p>
+        <p class="stat-label">Axé compétences & métier</p>
+      </div>
+      <div class="stat">
+        <p class="stat-num">24h</p>
+        <p class="stat-label">Pour construire votre avenir</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= PROBLÃˆME ================= -->
+  <section class="section section-alt" id="probleme">
+    <div class="container">
+      <div class="section-head section-head-center">
+        <p class="eyebrow"><span class="eyebrow-dot"></span>Le problème</p>
+        <h2 class="section-title">Le fossé entre les études et l'emploi est <span class="text-gradient">bien réel</span></h2>
+        <p class="section-lead">Chaque acteur du parcours professionnel fait face à des obstacles qui freinent les talents.</p>
+      </div>
+      <div class="cards-grid four">
+        <article class="card card-problem">
+          <div class="card-icon icon-blue" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12 3 2 8l10 5 10-5-10-5Z" stroke="currentColor" stroke-width="1.8"/><path d="M6 10.5V14c0 0 2.5 3 6 3s6-3 6-3v-3.5" stroke="currentColor" stroke-width="1.8"/></svg>
+          </div>
+          <h3>Étudiants perdus</h3>
+          <p>« Quelles compétences me manquent pour le métier que je vise ? » Sans visibilité, difficile de se préparer efficacement.</p>
+        </article>
+        <article class="card card-problem">
+          <div class="card-icon icon-violet" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M3 7h18v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z" stroke="currentColor" stroke-width="1.8"/><path d="M8 7V5h8v2" stroke="currentColor" stroke-width="1.8"/></svg>
+          </div>
+          <h3>Recrutement difficile</h3>
+          <p>Les entreprises peinent à identifier des profils dont les compétences correspondent vraiment à leurs besoins.</p>
+        </article>
+        <article class="card card-problem">
+          <div class="card-icon icon-teal" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M4 19h16M6 16V8m6 8V5m6 11v-7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          </div>
+          <h3>Formation déconnectée</h3>
+          <p>L'université manque de visibilité sur l'adéquation entre les programmes enseignés et les attentes du marché.</p>
+        </article>
+        <article class="card card-problem">
+          <div class="card-icon icon-coral" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M16 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM8 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z" stroke="currentColor" stroke-width="1.8"/><path d="M3 19c0-2.5 2-4 5-4s5 1.5 5 4M13 19c0-2 1.5-3.5 4-3.5s4 1.5 4 3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          </div>
+          <h3>Alumni sous-utilisés</h3>
+          <p>Les anciens diplômés veulent transmettre leur expérience, mais il n'existe pas de canal simple pour les mettre en lien.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SOLUTION ================= -->
+  <section class="section" id="solution">
+    <div class="container solution-layout">
+      <div class="solution-visual">
+        <div class="solution-panel">
+          <div class="panel-row">
+            <div class="panel-mini-card">
+              <p class="pmc-label">Profil complété</p>
+              <p class="pmc-value">92%</p>
+              <div class="pmc-bar"><div class="pmc-fill" style="width:92%"></div></div>
+            </div>
+            <div class="panel-mini-card">
+              <p class="pmc-label">Matchs offres</p>
+              <p class="pmc-value">12</p>
+              <p class="pmc-note">+3 cette semaine</p>
+            </div>
+          </div>
+          <div class="panel-radar-mock">
+            <p class="pmc-label">Skill Gap Radar <span class="badge badge-demo">Aperçu</span></p>
+            <div class="radar-visual" aria-hidden="true">
+              <svg viewBox="0 0 200 200" width="200" height="200">
+                <polygon points="100,20 170,65 145,150 55,150 30,65" fill="none" stroke="#dbe2fb" stroke-width="1.2"/>
+                <polygon points="100,45 150,75 130,135 70,135 50,75" fill="none" stroke="#dbe2fb" stroke-width="1"/>
+                <polygon points="100,70 125,90 115,120 85,120 75,90" fill="none" stroke="#dbe2fb" stroke-width="1"/>
+                <line x1="100" y1="100" x2="100" y2="20" stroke="#e6e9f2"/>
+                <line x1="100" y1="100" x2="170" y2="65" stroke="#e6e9f2"/>
+                <line x1="100" y1="100" x2="145" y2="150" stroke="#e6e9f2"/>
+                <line x1="100" y1="100" x2="55" y2="150" stroke="#e6e9f2"/>
+                <line x1="100" y1="100" x2="30" y2="65" stroke="#e6e9f2"/>
+                <polygon points="100,35 155,72 120,138 65,130 45,72" fill="rgba(79,106,245,0.18)" stroke="#4F6AF5" stroke-width="2"/>
+                <circle cx="100" cy="35" r="4" fill="#4F6AF5"/>
+                <circle cx="155" cy="72" r="4" fill="#4F6AF5"/>
+                <circle cx="120" cy="138" r="4" fill="#4F6AF5"/>
+                <circle cx="65" cy="130" r="4" fill="#4F6AF5"/>
+                <circle cx="45" cy="72" r="4" fill="#4F6AF5"/>
+                <text x="100" y="14" text-anchor="middle" font-size="9" fill="#5f6b85" font-family="Inter">Technique</text>
+                <text x="182" y="65" text-anchor="start" font-size="9" fill="#5f6b85" font-family="Inter">Outils</text>
+                <text x="150" y="168" text-anchor="middle" font-size="9" fill="#5f6b85" font-family="Inter">Soft skills</text>
+                <text x="50" y="168" text-anchor="middle" font-size="9" fill="#5f6b85" font-family="Inter">Projets</text>
+                <text x="8" y="65" text-anchor="start" font-size="9" fill="#5f6b85" font-family="Inter">Métier</text>
+              </svg>
+            </div>
+          </div>
+          <div class="panel-ai-tip">
+            <span class="ai-spark" aria-hidden="true">âœ¦</span>
+            <p><strong>SkillBridge AI :</strong> « Pour viser ingénieur systèmes embarqués, renforce ton niveau en RTOS et réalise un projet sur STM32. »</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="solution-text">
+        <p class="eyebrow"><span class="eyebrow-dot"></span>La solution</p>
+        <h2 class="section-title">Un pont intelligent entre <span class="text-gradient">talents et opportunités</span></h2>
+        <p class="section-lead">SkillBridge rassemble tous les acteurs autour d'un objectif commun : rendre les compétences visibles, utiles et actionnables.</p>
+
+        <ul class="feature-list">
+          <li class="feature-item">
+            <span class="feature-check" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/><path d="m8 12 3 3 5-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            <div>
+              <strong>Un profil compétences clair</strong>
+              <p>L'étudiant valorise ses compétences, projets et objectifs dans un profil structuré.</p>
+            </div>
+          </li>
+          <li class="feature-item">
+            <span class="feature-check" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/><path d="m8 12 3 3 5-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            <div>
+              <strong>Des offres qui correspondent</strong>
+              <p>Les entreprises publient des besoins réels et trouvent des candidats adaptés.</p>
+            </div>
+          </li>
+          <li class="feature-item">
+            <span class="feature-check" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/><path d="m8 12 3 3 5-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            <div>
+              <strong>Une IA qui guide, pas qui remplace</strong>
+              <p>SkillBridge AI analyse un profil et propose un plan d'action concret et personnalisé.</p>
+            </div>
+          </li>
+          <li class="feature-item">
+            <span class="feature-check" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/><path d="m8 12 3 3 5-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            <div>
+              <strong>Un lien humain avec les alumni</strong>
+              <p>Les anciens partagent leur expérience et mentorent les étudiants vers le bon métier.</p>
+            </div>
+          </li>
+        </ul>
+        <a class="btn btn-primary" href="pages/register.html">Rejoindre la plateforme</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ESPACES ================= -->
+  <section class="section section-alt" id="espaces">
+    <div class="container">
+      <div class="section-head section-head-center">
+        <p class="eyebrow"><span class="eyebrow-dot"></span>Pour chaque acteur</p>
+        <h2 class="section-title">4 espaces, <span class="text-gradient">un objectif commun</span></h2>
+        <p class="section-lead">Chaque rôle dispose d'un tableau de bord adapté à ses besoins.</p>
+      </div>
+      <div class="cards-grid four">
+        <article class="card card-space">
+          <div class="card-icon icon-blue" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12 3 2 8l10 5 10-5-10-5Z" stroke="currentColor" stroke-width="1.8"/><path d="M6 10.5V14c0 0 2.5 3 6 3s6-3 6-3v-3.5" stroke="currentColor" stroke-width="1.8"/></svg>
+          </div>
+          <p class="card-tag">Espace</p>
+          <h3>Étudiant</h3>
+          <p>Construis ton profil, analyse tes compétences, postule aux offres et simule ton futur métier.</p>
+          <a class="card-link" href="pages/register.html?role=student">Créer mon espace <span aria-hidden="true">â†’</span></a>
+        </article>
+        <article class="card card-space">
+          <div class="card-icon icon-violet" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M3 7h18v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z" stroke="currentColor" stroke-width="1.8"/><path d="M8 7V5h8v2" stroke="currentColor" stroke-width="1.8"/></svg>
+          </div>
+          <p class="card-tag">Espace</p>
+          <h3>Entreprise</h3>
+          <p>Publie tes offres, découvre des profils qualifiés et suis les candidatures en un coup d'Å“il.</p>
+          <a class="card-link" href="pages/register.html?role=company">Créer mon espace <span aria-hidden="true">â†’</span></a>
+        </article>
+        <article class="card card-space">
+          <div class="card-icon icon-teal" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M3 10l9-6 9 6-9 6-9-6Z" stroke="currentColor" stroke-width="1.8"/><path d="M7 12.5V16c0 0 2 2 5 2s5-2 5-2v-3.5" stroke="currentColor" stroke-width="1.8"/></svg>
+          </div>
+          <p class="card-tag">Espace</p>
+          <h3>Université</h3>
+          <p>Suis l'adéquation formation-marché et identifie les compétences à renforcer dans les cursus.</p>
+          <a class="card-link" href="pages/register.html?role=university">Créer mon espace <span aria-hidden="true">â†’</span></a>
+        </article>
+        <article class="card card-space">
+          <div class="card-icon icon-coral" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z" stroke="currentColor" stroke-width="1.8"/><path d="M4 20c0-4 3.5-6 8-6s8 2 8 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          </div>
+          <p class="card-tag">Espace</p>
+          <h3>Alumni</h3>
+          <p>Partage ton parcours, deviens mentor et aide la prochaine génération à avancer.</p>
+          <a class="card-link" href="pages/register.html?role=alumni">Créer mon espace <span aria-hidden="true">â†’</span></a>
+        </article>
+      </div>
+    </div>
+  </section>
+  <!-- ================= MY FUTURE SIMULATOR (TEASER) ================= -->
+  <section class="section" id="simulateur">
+    <div class="container simulator-teaser">
+      <div class="sim-teaser-text">
+        <p class="eyebrow"><span class="eyebrow-dot"></span>Fonctionnalité signature</p>
+        <h2 class="section-title">My Future <span class="text-gradient">Simulator</span></h2>
+        <p class="section-lead">
+          Tu as un objectif métier ? Le simulateur analyse ton profil, identifie les compétences
+          à renforcer et te trace un parcours étape par étape — avec les offres et mentors qui correspondent.
+        </p>
+        <div class="sim-steps">
+          <div class="sim-step">
+            <span class="sim-step-num">1</span>
+            <div>
+              <strong>Tu renseignes ton profil</strong>
+              <p>Diplôme, spécialité, compétences, projets, expérience, objectif.</p>
+            </div>
+          </div>
+          <div class="sim-step">
+            <span class="sim-step-num">2</span>
+            <div>
+              <strong>L'IA analyse ton parcours</strong>
+              <p>Compétences acquises, manquantes, formations et projets recommandés.</p>
+            </div>
+          </div>
+          <div class="sim-step">
+            <span class="sim-step-num">3</span>
+            <div>
+              <strong>Tu obtiens un plan concret</strong>
+              <p>Métiers accessibles, étapes, offres et mentors alumni adaptés.</p>
+            </div>
+          </div>
+        </div>
+        <div class="sim-cta">
+          <a class="btn btn-primary" href="pages/register.html?role=student">Tester le simulateur</a>
+          <p class="sim-note"><span class="badge badge-demo">Démo IA</span> L'analyse IA sera disponible après connexion (étape 7).</p>
+        </div>
+      </div>
+      <div class="sim-teaser-visual">
+        <div class="sim-mockup">
+          <div class="sim-mockup-top">
+            <span class="sim-mockup-title">Simulation de parcours</span>
+            <span class="badge badge-info">Aperçu</span>
+          </div>
+          <div class="sim-mockup-goal">
+            <p class="label">Objectif</p>
+            <p class="goal-text">ðŸŽ¯ Devenir ingénieur systèmes embarqués</p>
+          </div>
+          <div class="sim-mockup-cols">
+            <div class="sim-col">
+              <p class="sim-col-title ok">âœ“ Compétences acquises</p>
+              <ul>
+                <li>Langage C</li>
+                <li>Bases électronique</li>
+                <li>Gestion de projet</li>
+              </ul>
+            </div>
+            <div class="sim-col">
+              <p class="sim-col-title warn">+ À renforcer</p>
+              <ul>
+                <li>RTOS / temps réel</li>
+                <li>STM32 avancé</li>
+                <li>Linux embarqué</li>
+              </ul>
+            </div>
+          </div>
+          <div class="sim-mockup-path">
+            <p class="label">Parcours recommandé</p>
+            <div class="path-steps">
+              <span class="path-pill done">Projet capteurs</span>
+              <span class="path-arrow">â†’</span>
+              <span class="path-pill active">Stage embarqué</span>
+              <span class="path-arrow">â†’</span>
+              <span class="path-pill">Ingénieur junior</span>
+            </div>
+          </div>
+          <div class="sim-mockup-match">
+            <div class="match-item">
+              <span class="match-icon">ðŸ’¼</span>
+              <span>3 offres correspondent</span>
+            </div>
+            <div class="match-item">
+              <span class="match-icon">ðŸ§‘â€ðŸ«</span>
+              <span>2 mentors alumni trouvés</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SKILLBRIDGE AI ================= -->
+  <section class="section section-alt" id="assistant-ia">
+    <div class="container ai-section">
+      <div class="ai-visual">
+        <div class="chat-mockup">
+          <div class="chat-mockup-header">
+            <div class="chat-bot-id">
+              <span class="chat-bot-icon">âœ¦</span>
+              <div>
+                <p class="chat-bot-name">SkillBridge AI</p>
+                <p class="chat-bot-status">Assistant orientation & compétences</p>
+              </div>
+            </div>
+            <span class="badge badge-demo">Démo</span>
+          </div>
+          <div class="chat-mockup-body">
+            <div class="chat-msg user">
+              <p>Quelles compétences me manquent pour devenir ingénieur systèmes embarqués ?</p>
+            </div>
+            <div class="chat-msg bot">
+              <p><strong>Analyse rapide :</strong> avec ta base en C et électronique, tu es sur la bonne voie. Il te manque surtout :</p>
+              <ul>
+                <li>Programmation temps réel (RTOS)</li>
+                <li>Maîtrise d'un microcontrôleur (STM32)</li>
+                <li>Protocoles (I2C, SPI, CAN)</li>
+              </ul>
+              <p class="chat-hint">Je peux te proposer un plan en 4 étapes.</p>
+            </div>
+          </div>
+          <div class="chat-mockup-input">
+            <span class="chat-placeholder">Pose ta question... (disponible après connexion)</span>
+            <span class="chat-send" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+          </div>
+        </div>
+      </div>
+      <div class="ai-text">
+        <p class="eyebrow"><span class="eyebrow-dot"></span>SkillBridge AI</p>
+        <h2 class="section-title">Un assistant qui te donne un <span class="text-gradient">plan d'action</span></h2>
+        <p class="section-lead">
+          Pas de réponses vagues. L'assistant analyse ton contexte et te propose des actions concrètes :
+          compétences à cibler, projets à réaliser, offres et mentors pertinents.
+        </p>
+        <ul class="feature-list">
+          <li class="feature-item">
+            <span class="feature-check" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/><path d="m8 12 3 3 5-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <div><strong>Conseils personnalisés</strong><p>Basés sur ton profil, ton objectif et les données de la plateforme.</p></div>
+          </li>
+          <li class="feature-item">
+            <span class="feature-check" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/><path d="m8 12 3 3 5-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <div><strong>Recommandations utiles</strong><p>Offres, mentors et prochaines étapes adaptés à ton parcours.</p></div>
+          </li>
+          <li class="feature-item">
+            <span class="feature-check" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/><path d="m8 12 3 3 5-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <div><strong>Transparent</strong><p>L'IA est connectée via une API sécurisée (clé côté serveur). En mode démo, un message l'indique clairement.</p></div>
+          </li>
+        </ul>
+        <a class="btn btn-outline" href="pages/register.html">Essayer avec mon profil</a>
+      </div>
+    </div>
+  </section>
+  <!-- ================= INNOVATIONS / BIENTÔT ================= -->
+  <section class="section" id="innovations">
+    <div class="container">
+      <div class="section-head section-head-center">
+        <p class="eyebrow"><span class="eyebrow-dot"></span>Et ensuite</p>
+        <h2 class="section-title">Des innovations <span class="text-gradient">à venir</span></h2>
+        <p class="section-lead">Le MVP se concentre sur l'essentiel. Ces fonctionnalités font partie de la vision SkillBridge et seront développées ensuite.</p>
+      </div>
+      <div class="cards-grid four">
+        <article class="card card-innovation">
+          <div class="innovation-top">
+            <div class="card-icon icon-blue" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12 2v4M12 18v4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M2 12h4M18 12h4M4.9 19.1l2.8-2.8M16.3 7.7l2.8-2.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            </div>
+            <span class="badge badge-soon">Bientôt disponible</span>
+          </div>
+          <h3>Interview Simulator</h3>
+          <p>Entraîne-toi à des entretiens adaptés au métier visé avec un feedback personnalisé.</p>
+          <button class="btn btn-ghost card-soon-btn" data-soon="Interview Simulator">En savoir plus</button>
+        </article>
+        <article class="card card-innovation">
+          <div class="innovation-top">
+            <div class="card-icon icon-violet" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M7 3h7l5 5v11a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z" stroke="currentColor" stroke-width="1.8"/><path d="M14 3v5h5M9 13h6M9 17h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            </div>
+            <span class="badge badge-soon">Bientôt disponible</span>
+          </div>
+          <h3>CV Generator</h3>
+          <p>Génère un CV clair et adapté à une offre à partir de ton profil SkillBridge.</p>
+          <button class="btn btn-ghost card-soon-btn" data-soon="CV Generator">En savoir plus</button>
+        </article>
+        <article class="card card-innovation">
+          <div class="innovation-top">
+            <div class="card-icon icon-teal" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M3 9h18l-2 10H5L3 9Z" stroke="currentColor" stroke-width="1.8"/><path d="M8 9V6a4 4 0 1 1 8 0v3" stroke="currentColor" stroke-width="1.8"/></svg>
+            </div>
+            <span class="badge badge-soon">Bientôt disponible</span>
+          </div>
+          <h3>Marketplace projets</h3>
+          <p>Des missions courtes proposées par des entreprises pour gagner de l'expérience réelle.</p>
+          <button class="btn btn-ghost card-soon-btn" data-soon="Marketplace projets">En savoir plus</button>
+        </article>
+        <article class="card card-innovation">
+          <div class="innovation-top">
+            <div class="card-icon icon-coral" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12 3v18M5 7h10a3 3 0 1 1 0 6H8a3 3 0 1 0 0 6h11" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            </div>
+            <span class="badge badge-soon">Bientôt disponible</span>
+          </div>
+          <h3>Portfolio & badges</h3>
+          <p>Valorise tes projets, certificats et compétences validées avec des badges vérifiables.</p>
+          <button class="btn btn-ghost card-soon-btn" data-soon="Portfolio & badges">En savoir plus</button>
+        </article>
+      </div>
+      <p class="innovations-note">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true" style="vertical-align:-2px"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/><path d="M12 7v5l3 2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        Ces fonctionnalités sont affichées de manière transparente : elles ne sont pas encore actives dans ce MVP.
+      </p>
+    </div>
+  </section>
+
+  <!-- ================= CTA FINAL ================= -->
+  <section class="section cta-final">
+    <div class="container cta-final-inner">
+      <div class="cta-final-text">
+        <p class="eyebrow eyebrow-light"><span class="eyebrow-dot"></span>Prêt à commencer ?</p>
+        <h2>Construisez votre pont vers le métier qui vous correspond</h2>
+        <p>Rejoignez SkillBridge et transformez vos compétences en opportunités réelles.</p>
+      </div>
+      <div class="cta-final-actions">
+        <a class="btn btn-white btn-lg" href="pages/register.html">Créer mon compte gratuitement</a>
+        <a class="btn btn-ghost-light btn-lg" href="pages/login.html">J'ai déjà un compte</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <div class="brand">
+          <span class="brand-icon" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs><linearGradient id="lg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#4F6AF5"/><stop offset="100%" stop-color="#7C5CFC"/></linearGradient></defs>
+              <rect width="32" height="32" rx="10" fill="url(#lg2)"/>
+              <path d="M9 11h5a3 3 0 010 6H9v-6z" fill="#fff" fill-opacity="0.95"/>
+              <path d="M18 15h5a3 3 0 010 6h-5v-6z" fill="#fff" fill-opacity="0.75"/>
+              <path d="M14 14h4v4h-4z" fill="#fff"/>
+            </svg>
+          </span>
+          <span class="brand-name">Skill<span class="brand-accent">Bridge</span></span>
+        </div>
+        <p class="footer-tagline">Le pont entre vos compétences et votre avenir professionnel.</p>
+      </div>
+      <div class="footer-cols">
+        <div class="footer-col">
+          <p class="footer-col-title">Produit</p>
+          <a href="#solution">La solution</a>
+          <a href="#espaces">Espaces</a>
+          <a href="#simulateur">My Future Simulator</a>
+          <a href="#innovations">Innovations</a>
+        </div>
+        <div class="footer-col">
+          <p class="footer-col-title">Espaces</p>
+          <a href="pages/register.html?role=student">Étudiant</a>
+          <a href="pages/register.html?role=company">Entreprise</a>
+          <a href="pages/register.html?role=university">Université</a>
+          <a href="pages/register.html?role=alumni">Alumni</a>
+        </div>
+        <div class="footer-col">
+          <p class="footer-col-title">Compte</p>
+          <a href="pages/login.html">Se connecter</a>
+          <a href="pages/register.html">Créer un compte</a>
+        </div>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>© 2026 SkillBridge — Projet hackathon MVP. Fait avec soin pour connecter les talents.</p>
+      <p class="footer-note">Mode démo : certaines fonctionnalités IA nécessitent une configuration serveur.</p>
+    </div>
+  </footer>
+
+  <!-- Modal "Bientôt disponible" (action réelle, pas trompeuse) -->
+  <div class="modal-overlay" id="soonModal" aria-hidden="true">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="soonModalTitle">
+      <div class="modal-icon">🚀</div>
+      <p class="badge badge-soon modal-badge">Bientôt disponible</p>
+      <h3 id="soonModalTitle" class="modal-title">Fonctionnalité à venir</h3>
+      <p class="modal-text" id="soonModalText">
+        Cette fonctionnalité fait partie de la vision SkillBridge. Elle n'est pas encore active dans ce MVP hackathon.
+      </p>
+      <button class="btn btn-primary" id="soonModalClose">Compris</button>
+    </div>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
+

@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Future Simulator — SkillBridge</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/dashboard.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body class="dash-page">
+  <div class="dash-layout">
+    <aside class="dash-sidebar" id="dashSidebar">
+      <div class="dash-brand">
+        <a class="brand" href="../index.html" aria-label="SkillBridge accueil">
+          <span class="brand-icon" aria-hidden="true">
+            <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#4F6AF5"/><stop offset="100%" stop-color="#7C5CFC"/></linearGradient></defs>
+              <rect width="32" height="32" rx="10" fill="url(#lg)"/>
+              <path d="M9 11h5a3 3 0 010 6H9v-6z" fill="#fff" fill-opacity="0.95"/>
+              <path d="M18 15h5a3 3 0 010 6h-5v-6z" fill="#fff" fill-opacity="0.75"/>
+              <path d="M14 14h4v4h-4z" fill="#fff"/>
+            </svg>
+          </span>
+          <span class="brand-name">Skill<span class="brand-accent">Bridge</span></span>
+        </a>
+      </div>
+
+      <div>
+        <p class="sidebar-section-label">Espace étudiant</p>
+        <nav class="dash-nav" aria-label="Navigation étudiant">
+          <a href="dashboard-student.html">Tableau de bord</a>
+          <a href="offers.html">Offres</a>
+          <a href="profile.html">Mon profil</a>
+          <a class="active" href="simulator.html">My Future Simulator</a>
+          <a href="assistant.html">SkillBridge AI</a>
+        </nav>
+      </div>
+
+      <div class="sidebar-spacer"></div>
+
+      <div class="sidebar-user">
+        <div class="sidebar-avatar" id="userAvatar">E</div>
+        <div>
+          <p class="sidebar-user-name" id="userName">Étudiant</p>
+          <p class="sidebar-user-role" id="userRole">Étudiant</p>
+        </div>
+      </div>
+      <button class="logout-btn" id="logoutBtn" type="button">Se déconnecter</button>
+    </aside>
+
+    <main class="dash-main">
+      <div class="dash-topbar">
+        <div class="dash-title">
+          <p class="eyebrow"><span class="eyebrow-dot"></span>Fonctionnalité signature</p>
+          <h1>My Future <span class="text-gradient">Simulator</span></h1>
+          <p>Simulez votre parcours vers le métier visé. L'analyse utilise l'IA si elle est configurée, sinon un mode démo local transparent.</p>
+        </div>
+        <div class="dash-topbar-actions">
+          <a class="btn btn-outline" href="profile.html">Mettre à jour mon profil</a>
+        </div>
+      </div>
+
+      <div id="simNotice" class="notice" style="display:none;"></div>
+
+      <div class="sim-grid">
+        <!-- Formulaire -->
+        <section class="panel">
+          <div class="panel-header">
+            <div>
+              <h2>Votre situation</h2>
+              <p>Pré-rempli depuis votre profil. Ajustez si besoin.</p>
+            </div>
+            <span class="badge badge-info">Étudiant</span>
+          </div>
+
+          <form id="simulatorForm" novalidate>
+            <div class="form-grid">
+              <div class="form-group">
+                <label class="form-label" for="simName">Nom</label>
+                <input class="form-input" type="text" id="simName" placeholder="Votre nom">
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="simDegree">Diplôme / niveau *</label>
+                <input class="form-input" type="text" id="simDegree" placeholder="Ex: Licence Génie Industriel" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="simSpecialty">Spécialité</label>
+                <input class="form-input" type="text" id="simSpecialty" placeholder="Ex: Automatisation et systèmes">
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="simObjective">Objectif métier *</label>
+                <input class="form-input" type="text" id="simObjective" placeholder="Ex: Ingénieur systèmes embarqués" required>
+              </div>
+              <div class="form-group full">
+                <label class="form-label" for="simSkills">Compétences (séparées par des virgules)</label>
+                <input class="form-input" type="text" id="simSkills" placeholder="Ex: C, électronique, capteurs, gestion de projet">
+              </div>
+              <div class="form-group full">
+                <label class="form-label" for="simProjects">Projets (séparés par des virgules)</label>
+                <input class="form-input" type="text" id="simProjects" placeholder="Ex: Prototype capteur température, mini-ligne automatisée">
+              </div>
+              <div class="form-group full">
+                <label class="form-label" for="simExperience">Expérience</label>
+                <textarea class="form-textarea" id="simExperience" placeholder="Ex: Stage 6 semaines en maintenance industrielle"></textarea>
+              </div>
+            </div>
+
+            <div style="display:flex; gap:12px; flex-wrap:wrap; margin-top:8px;">
+              <button type="submit" class="btn btn-primary" id="runSimulatorBtn">Analyser avec l'IA</button>
+              <button type="button" class="btn btn-outline" id="demoPlanBtn">Générer un plan démo (sans IA)</button>
+            </div>
+            <p class="form-hint" style="margin-top:12px;">
+              Si l'API IA n'est pas configurée, la page affichera automatiquement un <strong>plan de démonstration local</strong> (transparent).
+            </p>
+          </form>
+        </section>
+
+        <!-- Résultat -->
+        <section class="panel">
+          <div id="simulationResult">
+            <div class="panel-header">
+              <div>
+                <h2>Résultat de la simulation</h2>
+                <p>Lancez une analyse pour voir votre plan personnalisé.</p>
+              </div>
+              <span class="badge badge-demo">En attente</span>
+            </div>
+            <div class="empty-state" style="text-align:left;">
+              <p><strong>Le résultat affichera :</strong></p>
+              <p style="margin-top:8px;">Compétences acquises/manquantes, formations, projets à réaliser, stages à viser, métiers accessibles, parcours étape par étape, puis recommandations d'offres et de mentors alumni.</p>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script src="../js/data.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/guard.js"></script>
+  <script src="../js/dashboard-common.js"></script>
+  <script src="../js/ai.js"></script>
+  <script src="../js/simulator.js"></script>
+</body>
+</html>

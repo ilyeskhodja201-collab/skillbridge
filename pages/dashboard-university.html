@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Espace Université — SkillBridge</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/dashboard.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body class="dash-page">
+  <div class="dash-layout">
+    <aside class="dash-sidebar" id="dashSidebar">
+      <div class="dash-brand">
+        <a class="brand" href="../index.html" aria-label="SkillBridge accueil">
+          <span class="brand-icon" aria-hidden="true">
+            <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#4F6AF5"/><stop offset="100%" stop-color="#7C5CFC"/></linearGradient></defs>
+              <rect width="32" height="32" rx="10" fill="url(#lg)"/>
+              <path d="M9 11h5a3 3 0 010 6H9v-6z" fill="#fff" fill-opacity="0.95"/>
+              <path d="M18 15h5a3 3 0 010 6h-5v-6z" fill="#fff" fill-opacity="0.75"/>
+              <path d="M14 14h4v4h-4z" fill="#fff"/>
+            </svg>
+          </span>
+          <span class="brand-name">Skill<span class="brand-accent">Bridge</span></span>
+        </a>
+      </div>
+
+      <div>
+        <p class="sidebar-section-label">Espace université</p>
+        <nav class="dash-nav" aria-label="Navigation université">
+          <a class="active" href="dashboard-university.html">Tableau de bord</a>
+          <a href="offers.html">Offres du marché</a>
+          <a href="#" data-soon="Suivi des promotions">Suivi promotions</a>
+          <a href="#" data-soon="Partenariats entreprises">Partenariats</a>
+        </nav>
+      </div>
+
+      <div class="sidebar-spacer"></div>
+
+      <div class="sidebar-user">
+        <div class="sidebar-avatar" id="userAvatar">U</div>
+        <div>
+          <p class="sidebar-user-name" id="userName">Université</p>
+          <p class="sidebar-user-role" id="userRole">Université</p>
+        </div>
+      </div>
+      <button class="logout-btn" id="logoutBtn" type="button">Se déconnecter</button>
+    </aside>
+
+    <main class="dash-main">
+      <div class="dash-topbar">
+        <div class="dash-title">
+          <p class="eyebrow"><span class="eyebrow-dot"></span>Espace université</p>
+          <h1>Bonjour, <span id="helloName" class="text-gradient">...</span></h1>
+          <p>Suivez l'adéquation entre les compétences enseignées et les besoins du marché.</p>
+        </div>
+        <div class="dash-topbar-actions">
+          <span class="badge badge-demo">Vue MVP (données démo)</span>
+        </div>
+      </div>
+
+      <section class="stats-grid" aria-label="Indicateurs">
+        <article class="stat-card">
+          <p class="stat-card-label">Étudiants inscrits (démo)</p>
+          <p class="stat-card-value" id="statStudents">0</p>
+          <p class="stat-card-meta neutral">sur la plateforme</p>
+        </article>
+        <article class="stat-card">
+          <p class="stat-card-label">Offres marché</p>
+          <p class="stat-card-value" id="statOffers">0</p>
+          <p class="stat-card-meta">opportunités analysées</p>
+        </article>
+        <article class="stat-card">
+          <p class="stat-card-label">Entreprises</p>
+          <p class="stat-card-value" id="statCompanies">0</p>
+          <p class="stat-card-meta neutral">partenaires (démo)</p>
+        </article>
+        <article class="stat-card">
+          <p class="stat-card-label">Mentors alumni</p>
+          <p class="stat-card-value" id="statMentors">0</p>
+          <p class="stat-card-meta neutral">disponibles</p>
+        </article>
+      </section>
+
+      <div class="dash-grid">
+        <section class="panel">
+          <div class="panel-header">
+            <div>
+              <h2>Compétences les plus demandées</h2>
+              <p>Basé sur les offres publiées sur SkillBridge (données démo).</p>
+            </div>
+            <span class="badge badge-info">Marché</span>
+          </div>
+          <div class="item-list" id="marketSkillsList">
+            <div class="empty-state">Chargement...</div>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-header">
+            <div>
+              <h2>Recommandations pédagogiques</h2>
+              <p>Pistes d'action pour renforcer l'employabilité.</p>
+            </div>
+          </div>
+          <div class="check-list">
+            <div class="check-item">
+              <span class="check-bullet">1</span>
+              <div><strong>Renforcer la pratique embarquée</strong><p>Les offres demandent C, STM32, RTOS. Multiplier les projets concrets (capteurs, microcontrôleurs).</p></div>
+            </div>
+            <div class="check-item">
+              <span class="check-bullet">2</span>
+              <div><strong>Valoriser les projets étudiants</strong><p>Encourager les portfolios de projets pour rendre les compétences visibles aux recruteurs.</p></div>
+            </div>
+            <div class="check-item">
+              <span class="check-bullet">3</span>
+              <div><strong>Mobiliser les alumni</strong><p>Les alumni en poste sont des relais précieux pour l'orientation et le mentorat.</p></div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <div class="dash-grid">
+        <section class="panel">
+          <div class="panel-header">
+            <div>
+              <h2>Offres du marché (aperçu)</h2>
+              <p>Ce que les entreprises recherchent actuellement.</p>
+            </div>
+            <a class="panel-link" href="offers.html">Voir les offres</a>
+          </div>
+          <div class="item-list" id="offersPreview">
+            <div class="empty-state">Aucune offre.</div>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-header">
+            <div>
+              <h2>Étudiants (aperçu démo)</h2>
+              <p>Exemple de profil étudiant sur la plateforme.</p>
+            </div>
+            <span class="badge badge-demo">Démo</span>
+          </div>
+          <div class="item-list" id="studentsPreview">
+            <div class="empty-state">Aucun étudiant.</div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script src="../js/data.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/guard.js"></script>
+  <script src="../js/dashboard-common.js"></script>
+  <script>
+    const user = initDashboardPage(["university"]);
+    if (user) {
+      document.getElementById("helloName").textContent = user.name.split(" ")[0];
+
+      const db = getDB();
+      const students = (db.users || []).filter(function (u) { return u.role === "student"; });
+      const companies = (db.users || []).filter(function (u) { return u.role === "company"; });
+      const offers = getAllOffers();
+      const mentors = getAllAlumni().filter(function (a) { return a.mentoring; });
+
+      document.getElementById("statStudents").textContent = students.length;
+      document.getElementById("statOffers").textContent = offers.length;
+      document.getElementById("statCompanies").textContent = companies.length;
+      document.getElementById("statMentors").textContent = mentors.length;
+
+      // Compétences marché
+      const topSkills = getTopMarketSkills(6);
+      const skillsList = document.getElementById("marketSkillsList");
+      if (topSkills.length === 0) {
+        skillsList.innerHTML = '<div class="empty-state">Aucune donnée de compétence pour le moment.</div>';
+      } else {
+        const max = topSkills[0].count || 1;
+        skillsList.innerHTML = topSkills.map(function (item) {
+          const pct = Math.round((item.count / max) * 100);
+          return '<div class="list-item" style="display:block;">' +
+            '<div style="display:flex; justify-content:space-between; gap:12px; margin-bottom:8px;">' +
+              '<p class="list-item-title" style="margin:0;">' + escapeHtml(item.skill) + '</p>' +
+              '<span class="badge badge-info">' + item.count + ' offre(s)</span>' +
+            '</div>' +
+            '<div class="mini-progress-track"><div class="mini-progress-fill" style="width:' + pct + '%"></div></div>' +
+          '</div>';
+        }).join("");
+      }
+
+      // Offres aperçu
+      const offersPreview = document.getElementById("offersPreview");
+      offersPreview.innerHTML = offers.slice(0, 3).map(function (o) {
+        return '<div class="list-item">' +
+          '<div>' +
+            '<p class="list-item-title">' + escapeHtml(o.title) + '</p>' +
+            '<p class="list-item-meta">' + escapeHtml(o.companyName) + ' · ' + escapeHtml(o.type) + '</p>' +
+            '<p class="list-item-meta" style="margin-top:4px;">Compétences : ' + escapeHtml((o.skills || []).join(", ")) + '</p>' +
+          '</div>' +
+        '</div>';
+      }).join("") || '<div class="empty-state">Aucune offre.</div>';
+
+      // Étudiants aperçu
+      const studentsPreview = document.getElementById("studentsPreview");
+      if (students.length === 0) {
+        studentsPreview.innerHTML = '<div class="empty-state">Aucun étudiant inscrit.</div>';
+      } else {
+        studentsPreview.innerHTML = students.slice(0, 3).map(function (s) {
+          const p = getStudentProfile(s.id) || {};
+          const completion = computeStudentProfileCompletion(s, p);
+          return '<div class="list-item">' +
+            '<div>' +
+              '<p class="list-item-title">' + escapeHtml(s.name) + '</p>' +
+              '<p class="list-item-meta">' + escapeHtml(p.degree || "Diplôme non renseigné") + (p.objective ? ' · Objectif : ' + escapeHtml(p.objective) : '') + '</p>' +
+              '<p class="list-item-meta" style="margin-top:4px;">Compétences : ' + escapeHtml((p.skills || []).slice(0,5).join(", ") || "—") + '</p>' +
+            '</div>' +
+            '<div class="list-item-right"><span class="badge ' + (completion >= 70 ? "badge-success" : "badge-warning") + '">' + completion + '% profil</span></div>' +
+          '</div>';
+        }).join("");
+      }
+    }
+
+    initSoonButtons();
+  </script>
+</body>
+</html>

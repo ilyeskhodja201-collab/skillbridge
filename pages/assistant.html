@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SkillBridge AI — SkillBridge</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/dashboard.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body class="dash-page">
+  <div class="dash-layout">
+    <aside class="dash-sidebar" id="dashSidebar">
+      <div class="dash-brand">
+        <a class="brand" href="../index.html" aria-label="SkillBridge accueil">
+          <span class="brand-icon" aria-hidden="true">
+            <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#4F6AF5"/><stop offset="100%" stop-color="#7C5CFC"/></linearGradient></defs>
+              <rect width="32" height="32" rx="10" fill="url(#lg)"/>
+              <path d="M9 11h5a3 3 0 010 6H9v-6z" fill="#fff" fill-opacity="0.95"/>
+              <path d="M18 15h5a3 3 0 010 6h-5v-6z" fill="#fff" fill-opacity="0.75"/>
+              <path d="M14 14h4v4h-4z" fill="#fff"/>
+            </svg>
+          </span>
+          <span class="brand-name">Skill<span class="brand-accent">Bridge</span></span>
+        </a>
+      </div>
+
+      <div>
+        <p class="sidebar-section-label">Navigation</p>
+        <nav class="dash-nav" aria-label="Navigation">
+          <a href="dashboard-student.html">Espace étudiant</a>
+          <a href="dashboard-company.html">Espace entreprise</a>
+          <a href="dashboard-university.html">Espace université</a>
+          <a href="dashboard-alumni.html">Espace alumni</a>
+        </nav>
+      </div>
+
+      <div class="sidebar-spacer"></div>
+
+      <div class="sidebar-user">
+        <div class="sidebar-avatar" id="userAvatar">SB</div>
+        <div>
+          <p class="sidebar-user-name" id="userName">Utilisateur</p>
+          <p class="sidebar-user-role" id="userRole">Rôle</p>
+        </div>
+      </div>
+      <button class="logout-btn" id="logoutBtn" type="button">Se déconnecter</button>
+    </aside>
+
+    <main class="dash-main">
+      <div class="dash-topbar">
+        <div class="dash-title">
+          <p class="eyebrow"><span class="eyebrow-dot"></span>Assistant IA</p>
+          <h1>SkillBridge <span class="text-gradient">AI</span></h1>
+          <p>Posez vos questions sur votre parcours, vos compétences et vos prochaines étapes.</p>
+        </div>
+        <div class="dash-topbar-actions">
+          <a class="btn btn-outline" id="backDashboardLink" href="dashboard-student.html">Retour dashboard</a>
+        </div>
+      </div>
+
+      <div id="chatNotice" class="notice info" style="display:none;"></div>
+
+      <div class="chat-layout">
+        <section class="chat-panel">
+          <div class="chat-messages" id="chatMessages" aria-live="polite">
+            <!-- Messages ajoutés en JS -->
+          </div>
+          <form class="chat-compose" id="chatForm">
+            <textarea id="chatInput" placeholder="Ex: Quelles compétences me manquent pour devenir ingénieur systèmes embarqués ?" rows="2"></textarea>
+            <button type="submit" class="btn btn-primary" id="sendChatBtn">Envoyer</button>
+          </form>
+        </section>
+
+        <aside class="chat-side">
+          <div class="panel">
+            <div class="panel-header">
+              <div>
+                <h2>Suggestions</h2>
+                <p>Cliquez pour pré-remplir une question.</p>
+              </div>
+            </div>
+            <div class="suggestion-list">
+              <button type="button" class="suggestion-btn" data-suggestion="Quelles compétences me manquent pour devenir ingénieur systèmes embarqués ?">Quelles compétences me manquent pour devenir ingénieur systèmes embarqués ?</button>
+              <button type="button" class="suggestion-btn" data-suggestion="Propose-moi un plan en 4 étapes pour trouver un stage en systèmes embarqués.">Propose-moi un plan en 4 étapes pour trouver un stage en systèmes embarqués.</button>
+              <button type="button" class="suggestion-btn" data-suggestion="Comment améliorer mon profil SkillBridge pour attirer les recruteurs ?">Comment améliorer mon profil SkillBridge pour attirer les recruteurs ?</button>
+              <button type="button" class="suggestion-btn" data-suggestion="Quels projets simples puis-je faire pour renforcer mon CV en embarqué ?">Quels projets simples puis-je faire pour renforcer mon CV en embarqué ?</button>
+            </div>
+            <div class="notice warn" style="margin-top:16px; margin-bottom:0;">
+              <strong>Transparence :</strong> cette page appelle l'API <code>/api/ai</code>. Si la clé API n'est pas configurée, une réponse <strong>mode démo</strong> sera affichée.
+            </div>
+          </div>
+        </aside>
+      </div>
+    </main>
+  </div>
+
+  <script src="../js/data.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/guard.js"></script>
+  <script src="../js/dashboard-common.js"></script>
+  <script src="../js/ai.js"></script>
+  <script src="../js/assistant.js"></script>
+</body>
+</html>

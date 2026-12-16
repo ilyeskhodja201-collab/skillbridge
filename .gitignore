@@ -1,0 +1,12 @@
+# Fichiers sensibles
+.env
+.env.local
+
+# Dépendances / build (si ajoutés plus tard)
+node_modules/
+.vercel/
+
+# OS / éditeur
+.DS_Store
+Thumbs.db
+.vscode/

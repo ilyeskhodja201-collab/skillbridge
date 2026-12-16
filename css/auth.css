@@ -1,0 +1,290 @@
+/* ===========================================
+   Styles pages Auth (connexion / inscription)
+   =========================================== */
+
+.auth-page {
+  min-height: 100vh;
+  background: linear-gradient(180deg, #f6f8ff 0%, #fbfcff 100%);
+  padding-top: 76px; /* navbar fixe */
+}
+
+.auth-layout {
+  min-height: calc(100vh - 76px);
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  gap: 32px;
+  align-items: stretch;
+  padding: 32px 0 40px;
+}
+
+/* Panneau gauche (info) */
+.auth-side {
+  padding: 24px 10px 24px 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.auth-side .eyebrow { margin-bottom: 16px; }
+.auth-side h1 {
+  font-size: clamp(1.9rem, 3.5vw, 3rem);
+  line-height: 1.15;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin-bottom: 16px;
+  color: var(--ink);
+}
+.auth-side .lead {
+  color: var(--ink-muted);
+  font-size: 1.02rem;
+  line-height: 1.75;
+  max-width: 520px;
+  margin-bottom: 28px;
+}
+.auth-benefits { display: flex; flex-direction: column; gap: 16px; margin-bottom: 28px; }
+.auth-benefit { display: flex; gap: 12px; align-items: flex-start; }
+.auth-benefit-icon {
+  width: 36px; height: 36px;
+  background: var(--blue-100);
+  color: var(--blue-600);
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.auth-benefit strong { display: block; font-size: 0.95rem; color: var(--ink); margin-bottom: 2px; }
+.auth-benefit p { font-size: 0.86rem; color: var(--ink-muted); line-height: 1.6; }
+
+.auth-demo-box {
+  margin-top: auto;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 18px;
+  max-width: 520px;
+}
+.auth-demo-box h3 {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 6px;
+}
+.auth-demo-box p { font-size: 0.82rem; color: var(--ink-muted); margin-bottom: 12px; line-height: 1.6; }
+.demo-accounts { display: flex; flex-wrap: wrap; gap: 8px; }
+.demo-account-btn {
+  padding: 8px 12px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--blue-700);
+  background: var(--blue-50);
+  border: 1px solid #dbe3ff;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all var(--transition);
+}
+.demo-account-btn:hover { background: var(--blue-100); border-color: #bfd0ff; }
+
+/* Panneau droit (formulaire) */
+.auth-card {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  padding: 32px;
+  box-shadow: var(--shadow-md);
+  align-self: center;
+  max-width: 620px;
+  width: 100%;
+  justify-self: end;
+}
+.auth-card-header { margin-bottom: 24px; }
+.auth-card-header h2 {
+  font-size: 1.7rem;
+  font-weight: 800;
+  color: var(--ink);
+  margin-bottom: 8px;
+  letter-spacing: -0.01em;
+}
+.auth-card-header p { color: var(--ink-muted); font-size: 0.95rem; line-height: 1.6; }
+.auth-card-header a { color: var(--blue-600); font-weight: 600; }
+.auth-card-header a:hover { text-decoration: underline; }
+
+/* Message (erreur / succès) */
+.form-message {
+  display: none;
+  padding: 12px 14px;
+  border-radius: 10px;
+  font-size: 0.88rem;
+  line-height: 1.55;
+  margin-bottom: 18px;
+}
+.form-message.show { display: block; }
+.form-message.error {
+  background: #fff2f2;
+  color: #c03939;
+  border: 1px solid #f4d6d6;
+}
+.form-message.success {
+  background: #effaf5;
+  color: #1a7a5a;
+  border: 1px solid #cfeee1;
+}
+
+/* Sélecteur de rôle */
+.role-selector {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 20px;
+}
+.role-option { position: relative; }
+.role-option input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+.role-option label {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px;
+  border: 1.5px solid #dbe2f0;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all var(--transition);
+  min-height: 76px;
+  background: #fff;
+}
+.role-option label:hover { border-color: #b9c8fb; background: #fafbff; }
+.role-option input:checked + label {
+  border-color: var(--blue-600);
+  background: var(--blue-50);
+  box-shadow: 0 0 0 3px rgba(79,106,245,0.08);
+}
+.role-option input:focus-visible + label {
+  outline: 2px solid var(--blue-600);
+  outline-offset: 2px;
+}
+.role-radio {
+  width: 20px; height: 20px;
+  border-radius: 50%;
+  border: 2px solid #c3ccdf;
+  flex-shrink: 0;
+  margin-top: 2px;
+  position: relative;
+  background: #fff;
+  transition: all var(--transition);
+}
+.role-option input:checked + label .role-radio {
+  border-color: var(--blue-600);
+}
+.role-option input:checked + label .role-radio::after {
+  content: "";
+  position: absolute;
+  top: 4px; left: 4px;
+  width: 8px; height: 8px;
+  background: var(--blue-600);
+  border-radius: 50%;
+}
+.role-label strong { display: block; font-size: 0.9rem; color: var(--ink); margin-bottom: 2px; }
+.role-label span { display: block; font-size: 0.76rem; color: var(--ink-muted); line-height: 1.45; }
+
+/* Grille champs */
+.form-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+/* Quand un seul champ est visible (les autres sont masqués par rôle), il prend toute la ligne */
+.form-row > .form-group[style*="display: none"] { display: none !important; }
+.form-footer {
+  margin-top: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.form-note {
+  font-size: 0.8rem;
+  color: var(--ink-light);
+  line-height: 1.6;
+  text-align: center;
+}
+.form-separator {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 6px 0;
+  color: var(--ink-light);
+  font-size: 0.82rem;
+}
+.form-separator::before,
+.form-separator::after {
+  content: "";
+  height: 1px;
+  background: var(--line);
+  flex: 1;
+}
+
+/* Champ mot de passe avec bouton afficher */
+.password-wrap { position: relative; }
+.password-wrap .form-input { padding-right: 46px; }
+.password-toggle {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 32px;
+  height: 32px;
+  border: none;
+  background: transparent;
+  color: var(--ink-light);
+  cursor: pointer;
+  border-radius: 6px;
+  display: flex; align-items: center; justify-content: center;
+}
+.password-toggle:hover { color: var(--blue-600); background: var(--blue-50); }
+
+/* Petit lien sous champ */
+.field-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+.field-row .form-label { margin-bottom: 0; }
+.field-link {
+  font-size: 0.82rem;
+  color: var(--blue-600);
+  font-weight: 500;
+}
+.field-link:hover { text-decoration: underline; }
+
+/* Responsive auth */
+@media (max-width: 1000px) {
+  .auth-layout { grid-template-columns: 1fr; gap: 10px; padding: 20px 0 32px; }
+  .auth-side { padding: 10px 0; }
+  .auth-card { justify-self: stretch; max-width: none; }
+}
+@media (max-width: 640px) {
+  .auth-card { padding: 24px 20px; }
+  .role-selector { grid-template-columns: 1fr; }
+  .form-row { grid-template-columns: 1fr; gap: 0; }
+}
+/* Fix: sur les pages auth, garder les actions visibles sur mobile */
+@media (max-width: 900px) {
+  .auth-page .nav-actions {
+    display: flex !important;
+    position: static;
+    margin-top: 0;
+    padding: 0;
+    border: 0;
+    box-shadow: none;
+    flex-direction: row;
+    align-items: center;
+    background: transparent;
+  }
+  .auth-page .nav-actions .btn { width: auto; }
+}
+@media (max-width: 520px) {
+  .auth-page .nav-inner { flex-wrap: wrap; gap: 12px; }
+  .auth-page .nav-actions { width: 100%; justify-content: flex-end; }
+  .auth-page .nav-actions .btn { padding: 10px 14px; font-size: 0.85rem; }
+}

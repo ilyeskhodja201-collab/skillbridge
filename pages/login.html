@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Connectez-vous à SkillBridge pour accéder à votre espace personnalisé.">
+  <title>Connexion — SkillBridge</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/auth.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body class="auth-page">
+  <!-- Navbar simple -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a class="brand" href="../index.html" aria-label="SkillBridge accueil">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#4F6AF5"/><stop offset="100%" stop-color="#7C5CFC"/></linearGradient></defs>
+            <rect width="32" height="32" rx="10" fill="url(#lg)"/>
+            <path d="M9 11h5a3 3 0 010 6H9v-6z" fill="#fff" fill-opacity="0.95"/>
+            <path d="M18 15h5a3 3 0 010 6h-5v-6z" fill="#fff" fill-opacity="0.75"/>
+            <path d="M14 14h4v4h-4z" fill="#fff"/>
+          </svg>
+        </span>
+        <span class="brand-name">Skill<span class="brand-accent">Bridge</span></span>
+      </a>
+      <div class="nav-actions" style="display:flex;">
+        <a class="btn btn-ghost" href="../index.html">Accueil</a>
+        <a class="btn btn-primary" href="register.html">Créer un compte</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="auth-layout">
+      <!-- Côté gauche : message -->
+      <div class="auth-side">
+        <p class="eyebrow"><span class="eyebrow-dot"></span>Bon retour parmi nous</p>
+        <h1>Reprenez votre <span class="text-gradient">progression</span></h1>
+        <p class="lead">
+          Connectez-vous pour accéder à votre tableau de bord, suivre vos candidatures,
+          analyser vos compétences et continuer votre parcours avec SkillBridge AI.
+        </p>
+
+        <div class="auth-benefits">
+          <div class="auth-benefit">
+            <span class="auth-benefit-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M5 12l4 4 10-8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            <div>
+              <strong>Un espace adapté à votre rôle</strong>
+              <p>Étudiant, entreprise, université ou alumni : chacun son tableau de bord.</p>
+            </div>
+          </div>
+          <div class="auth-benefit">
+            <span class="auth-benefit-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M5 12l4 4 10-8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            <div>
+              <strong>Vos données de progression</strong>
+              <p>Retrouvez votre profil, vos offres et vos recommandations.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Comptes de démonstration (pratique pour le jury / tests) -->
+        <div class="auth-demo-box">
+          <h3>Comptes de démonstration</h3>
+          <p>Cliquez pour pré-remplir le formulaire (mot de passe : <code>demo123</code>).</p>
+          <div class="demo-accounts">
+            <button type="button" class="demo-account-btn" data-demo-email="nadia@student.com" data-demo-password="demo123">Étudiant</button>
+            <button type="button" class="demo-account-btn" data-demo-email="contact@atlastech.com" data-demo-password="demo123">Entreprise</button>
+            <button type="button" class="demo-account-btn" data-demo-email="referent@lyontech.fr" data-demo-password="demo123">Université</button>
+            <button type="button" class="demo-account-btn" data-demo-email="yassine@alumni.com" data-demo-password="demo123">Alumni</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Côté droit : formulaire -->
+      <div class="auth-card">
+        <div class="auth-card-header">
+          <h2>Connexion</h2>
+          <p>Pas encore de compte ? <a href="register.html">Créer un compte</a></p>
+        </div>
+
+        <div id="formMessage" class="form-message" role="alert" aria-live="polite"></div>
+
+        <form id="loginForm" novalidate>
+          <div class="form-group">
+            <label class="form-label" for="email">Adresse email</label>
+            <input class="form-input" type="email" id="email" name="email" placeholder="ex: nadia@student.com" autocomplete="email" required>
+          </div>
+
+          <div class="form-group">
+            <div class="field-row">
+              <label class="form-label" for="password">Mot de passe</label>
+            </div>
+            <div class="password-wrap">
+              <input class="form-input" type="password" id="password" name="password" placeholder="Votre mot de passe" autocomplete="current-password" required>
+              <button type="button" class="password-toggle" data-toggle-password="password" aria-label="Afficher le mot de passe">Voir</button>
+            </div>
+            <p class="form-hint">Mode démo : utilisez un compte de démonstration ou un compte créé sur cette machine.</p>
+          </div>
+
+          <div class="form-footer">
+            <button type="submit" class="btn btn-primary btn-block">Se connecter</button>
+            <p class="form-note">
+              Connexion démo locale (MVP). La version production utilisera Supabase Auth.
+            </p>
+          </div>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <!-- Scripts : données -> API -> auth -->
+  <script src="../js/data.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/auth.js"></script>
+</body>
+</html>

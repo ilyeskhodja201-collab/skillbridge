@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Candidatures — SkillBridge</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/dashboard.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body class="dash-page">
+  <div class="dash-layout">
+    <aside class="dash-sidebar" id="dashSidebar">
+      <div class="dash-brand">
+        <a class="brand" href="../index.html" aria-label="SkillBridge accueil">
+          <span class="brand-icon" aria-hidden="true">
+            <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#4F6AF5"/><stop offset="100%" stop-color="#7C5CFC"/></linearGradient></defs>
+              <rect width="32" height="32" rx="10" fill="url(#lg)"/>
+              <path d="M9 11h5a3 3 0 010 6H9v-6z" fill="#fff" fill-opacity="0.95"/>
+              <path d="M18 15h5a3 3 0 010 6h-5v-6z" fill="#fff" fill-opacity="0.75"/>
+              <path d="M14 14h4v4h-4z" fill="#fff"/>
+            </svg>
+          </span>
+          <span class="brand-name">Skill<span class="brand-accent">Bridge</span></span>
+        </a>
+      </div>
+
+      <div>
+        <p class="sidebar-section-label">Espace entreprise</p>
+        <nav class="dash-nav" aria-label="Navigation entreprise">
+          <a href="dashboard-company.html">Tableau de bord</a>
+          <a href="offer-create.html">Publier une offre</a>
+          <a href="offers.html">Offres</a>
+          <a class="active" href="applications.html">Candidatures</a>
+        </nav>
+      </div>
+
+      <div class="sidebar-spacer"></div>
+
+      <div class="sidebar-user">
+        <div class="sidebar-avatar" id="userAvatar">SB</div>
+        <div>
+          <p class="sidebar-user-name" id="userName">Utilisateur</p>
+          <p class="sidebar-user-role" id="userRole">Rôle</p>
+        </div>
+      </div>
+      <button class="logout-btn" id="logoutBtn" type="button">Se déconnecter</button>
+    </aside>
+
+    <main class="dash-main">
+      <div class="dash-topbar">
+        <div class="dash-title">
+          <p class="eyebrow"><span class="eyebrow-dot"></span>Espace entreprise</p>
+          <h1>Candidatures reçues</h1>
+          <p>Consultez les profils des candidats et mettez à jour le statut des candidatures.</p>
+        </div>
+        <div class="dash-topbar-actions">
+          <a class="btn btn-outline" href="dashboard-company.html">Retour dashboard</a>
+        </div>
+      </div>
+
+      <div id="pageNotice" class="notice" style="display:none;"></div>
+
+      <section class="panel" style="margin-bottom:20px;">
+        <div class="panel-header" style="margin-bottom:14px;">
+          <div>
+            <h2>Filtrer</h2>
+            <p>Affichez les candidatures pour une offre précise.</p>
+          </div>
+          <span class="badge badge-info" id="applicationsCount">0 candidature(s)</span>
+        </div>
+        <div class="filter-bar">
+          <div class="filter-group" style="max-width:420px;">
+            <label for="filterOffer">Offre</label>
+            <select id="filterOffer">
+              <option value="">Toutes mes offres</option>
+            </select>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <div class="applications-list" id="applicationsList">
+          <div class="empty-state">Chargement des candidatures...</div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="../js/data.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/guard.js"></script>
+  <script src="../js/dashboard-common.js"></script>
+  <script src="../js/offers.js"></script>
+</body>
+</html>
